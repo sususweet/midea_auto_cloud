@@ -43,6 +43,7 @@ class MideaSelectEntity(MideaEntity, SelectEntity):
             config=config,
         )
         self._key_options = self._config.get("options") or {}
+        self._key_state_options = self._config.get("state_options") or self._key_options
         self._status_key = self._config.get("status_key")
         self._ignore_values = self._config.get("ignore_values") or []
         self._include_current = self._config.get("include_current") or []
@@ -66,7 +67,7 @@ class MideaSelectEntity(MideaEntity, SelectEntity):
         return False
 
     def _dict_get_selected_for_select(self) -> tuple[str | None, bool]:
-        if not isinstance(self._key_options, dict):
+        if not isinstance(self._key_state_options, dict):
             return None, False
 
         if self._status_key:
@@ -74,13 +75,13 @@ class MideaSelectEntity(MideaEntity, SelectEntity):
             if current_value is not None:
                 if self._is_ignored_value(current_value):
                     return None, True
-                for mode, status in self._key_options.items():
+                for mode, status in self._key_state_options.items():
                     extracted = self._extract_deepest_value(status)
                     if extracted == current_value:
                         return mode, False
             return None, False
 
-        for mode, status in self._key_options.items():
+        for mode, status in self._key_state_options.items():
             match = True
             for attr, value in status.items():
                 state_value = self._get_nested_value(attr)
@@ -144,7 +145,7 @@ class MideaSelectEntity(MideaEntity, SelectEntity):
                     pass
             return self._last_option
 
-        return self._dict_get_selected(self._key_options)
+        return self._dict_get_selected(self._key_state_options)
 
     async def async_select_option(self, option: str):
         new_status = self._key_options.get(option)
