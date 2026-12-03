@@ -219,19 +219,39 @@
         "name": "門鎖解鎖開關"
       },
       "softener_lack": {
-        "name": "柔軟精不足"
+        "name": "柔軟精不足",
+        "state": {
+          "off": "正常",
+          "on": "不足"
+        }
       },
       "detergent_lack": {
-        "name": "洗衣精不足"
+        "name": "洗衣精不足",
+        "state": {
+          "off": "正常",
+          "on": "不足"
+        }
       },
       "door_opened": {
-        "name": "門已開啟"
+        "name": "門已開啟",
+        "state": {
+          "off": "關閉",
+          "on": "開啟"
+        }
       },
       "bucket_water_overheating": {
-        "name": "水桶水溫過高"
+        "name": "水桶水溫過高",
+        "state": {
+          "off": "正常",
+          "on": "過熱"
+        }
       },
       "drying_tunnel_overheating": {
-        "name": "烘乾通道過熱"
+        "name": "烘乾通道過熱",
+        "state": {
+          "off": "正常",
+          "on": "過熱"
+        }
       },
       "air_status": {
         "name": "空氣運轉中"
@@ -516,7 +536,9 @@
               "auto": "自動",
               "low": "低",
               "medium": "中",
-              "high": "高"
+              "high": "高",
+              "medium_low": "中低速",
+              "max": "最高速"
             }
           },
           "swing_mode": {
@@ -554,7 +576,9 @@
               "auto": "自動",
               "low": "低",
               "medium": "中",
-              "high": "高"
+              "high": "高",
+              "medium_low": "中低速",
+              "max": "最高速"
             }
           }
         }
@@ -578,7 +602,9 @@
               "auto": "自動",
               "low": "低",
               "medium": "中",
-              "high": "高"
+              "high": "高",
+              "medium_low": "中低速",
+              "max": "最高速"
             }
           }
         }
@@ -602,7 +628,9 @@
               "auto": "自動",
               "low": "低",
               "medium": "中",
-              "high": "高"
+              "high": "高",
+              "medium_low": "中低速",
+              "max": "最高速"
             }
           }
         }
@@ -626,7 +654,9 @@
               "auto": "自動",
               "low": "低",
               "medium": "中",
-              "high": "高"
+              "high": "高",
+              "medium_low": "中低速",
+              "max": "最高速"
             }
           }
         }
@@ -650,7 +680,9 @@
               "auto": "自動",
               "low": "低",
               "medium": "中",
-              "high": "高"
+              "high": "高",
+              "medium_low": "中低速",
+              "max": "最高速"
             }
           }
         }
@@ -687,7 +719,9 @@
               "medium": "中",
               "high": "高",
               "full": "全速",
-              "auto": "自動"
+              "auto": "自動",
+              "medium_low": "中低速",
+              "max": "最高速"
             }
           },
           "preset_modes": {
@@ -777,7 +811,17 @@
     },
     "humidifier": {
       "humidifier": {
-        "name": "加濕器"
+        "name": "加濕器",
+        "state_attributes": {
+          "mode": {
+            "state": {
+              "auto": "AI 濕度隨溫度調整",
+              "manual": "手動",
+              "moist_skin": "潤膚",
+              "sleep": "睡眠"
+            }
+          }
+        }
       },
       "dehumidifier": {
         "name": "除濕機",
@@ -813,7 +857,11 @@
         }
       },
       "aidry": {
-        "name": "Aidry"
+        "name": "Aidry",
+        "state": {
+          "off": "關閉",
+          "on": "開啟"
+        }
       },
       "softwater": {
         "name": "軟水等級",
@@ -1065,7 +1113,12 @@
         }
       },
       "updown": {
-        "name": "運轉狀態"
+        "name": "運轉狀態",
+        "state": {
+          "up": "上升",
+          "down": "下降",
+          "pause": "暫停"
+        }
       },
       "ud_swing_angle": {
         "name": "上下擺動角度"
@@ -1081,7 +1134,11 @@
         }
       },
       "follow_body_sense": {
-        "name": "跟隨體感"
+        "name": "跟隨體感",
+        "state": {
+          "on": "開啟",
+          "off": "關閉"
+        }
       },
       "bright": {
         "name": "亮度"
@@ -1090,7 +1147,11 @@
         "name": "偏置檔位"
       },
       "humidity": {
-        "name": "濕度"
+        "name": "濕度",
+        "state": {
+          "off": "關閉",
+          "auto": "自動"
+        }
       },
       "b3_function_control": {
         "name": "消毒櫃控制"
@@ -1126,7 +1187,12 @@
         "name": "加強沖洗"
       },
       "bright_led": {
-        "name": "明亮 LED"
+        "name": "明亮 LED",
+        "state": {
+          "light": "亮",
+          "dark": "暗",
+          "exit": "熄滅"
+        }
       },
       "capacity": {
         "name": "容量"
@@ -1148,10 +1214,110 @@
         "name": "DB 位置"
       },
       "db_program": {
-        "name": "DB 程式"
+        "name": "DB 程式",
+        "state": {
+          "cotton": "棉麻",
+          "eco": "節能",
+          "fast_wash": "快洗",
+          "mixed_wash": "混合洗",
+          "wool": "羊毛",
+          "ssp": "SSP",
+          "sport_clothes": "運動衣物",
+          "single_dehytration": "單脫水",
+          "rinsing_dehydration": "沖洗並脫水",
+          "big": "大件衣物",
+          "baby_clothes": "嬰兒衣物",
+          "down_jacket": "羽絨衣",
+          "color": "彩色衣物",
+          "intelligent": "智慧",
+          "quick_wash": "快洗",
+          "shirt": "襯衫",
+          "fiber": "化纖",
+          "enzyme": "酵素洗",
+          "underwear": "胸罩",
+          "outdoor": "戶外",
+          "air_wash": "空氣洗",
+          "single_drying": "單烘乾",
+          "steep": "浸泡",
+          "kids": "兒童衣物",
+          "water_baby_clothes": "水洗嬰兒衣物",
+          "fast_wash_30": "快洗 30 分鐘",
+          "water_shirt": "水洗襯衫",
+          "water_mixed_wash": "水洗混合",
+          "water_fiber": "水洗化纖",
+          "water_kids": "水洗兒童衣物",
+          "water_underwear": "水洗內衣",
+          "specialist": "專業洗",
+          "love": "愛心洗",
+          "water_intelligent": "水洗智慧",
+          "water_steep": "水洗浸泡",
+          "water_fast_wash_30": "水洗快洗 30 分鐘",
+          "new_water_cotton": "新水洗棉質",
+          "water_eco": "水洗節能",
+          "wash_drying_60": "洗烘 60 分鐘",
+          "self_wash_5": "滾筒自清潔",
+          "fast_wash_min": "快洗（分鐘）",
+          "mixed_wash_min": "混合洗（分鐘）",
+          "dehydration_min": "脫水（分鐘）",
+          "self_wash_min": "自清洗（分鐘）",
+          "baby_clothes_min": "嬰兒衣物（分鐘）",
+          "silk_wash": "絲質洗",
+          "prevent_allergy": "防過敏",
+          "cold_wash": "冷洗",
+          "soft_wash": "柔洗",
+          "remove_mite_wash": "除蟎洗",
+          "water_intense_wash": "水洗強力洗",
+          "fast_dry": "快速烘乾",
+          "water_outdoor": "水洗戶外",
+          "spring_autumn_wash": "春秋洗",
+          "summer_wash": "夏季洗",
+          "winter_wash": "冬季洗",
+          "jean": "牛仔",
+          "new_clothes_wash": "新衣洗",
+          "silk": "絲質",
+          "insight_wash": "洞察洗",
+          "fitness_clothes": "健身衣物",
+          "mink": "貂毛",
+          "fresh_air": "清新空氣",
+          "bucket_dry": "桶烘乾",
+          "jacket": "夾克",
+          "bath_towel": "浴巾",
+          "night_fresh_wash": "夜間清新洗",
+          "degerm": "除菌",
+          "heart_wash": "愛心洗",
+          "water_cold_wash": "水洗冷洗",
+          "water_prevent_allergy": "水洗防過敏",
+          "water_remove_mite_wash": "水洗除蟎",
+          "water_ssp": "滾筒深度清潔",
+          "standard": "標準",
+          "green_wool": "綠色羊毛",
+          "cook_wash": "高溫煮洗",
+          "fresh_remove_wrinkle": "清新除皺",
+          "steam_sterilize_wash": "蒸氣殺菌洗",
+          "sterilize_wash": "殺菌洗",
+          "white_clothes_clean": "白色衣物清潔",
+          "clean_stains": "去汙",
+          "prevent_cross_color": "防止衣物互染",
+          "quick_dry_clothes": "快乾衣物",
+          "yoga_clothes": "瑜伽服",
+          "baby_clothes_dry": "嬰童衣物烘乾",
+          "hot_wind_dry": "熱風暖衣",
+          "small_wash_dry": "小件衣物智慧洗烘",
+          "socks": "襪子",
+          "underpants": "內褲"
+        }
       },
       "db_running_status": {
-        "name": "DB 運轉狀態"
+        "name": "DB 運轉狀態",
+        "state": {
+          "off": "關閉",
+          "standby": "待機",
+          "start": "啟動",
+          "pause": "暫停",
+          "end": "結束",
+          "fault": "故障",
+          "delay": "延遲"
+        }
       },
       "db_softener": {
         "name": "DB 柔軟精"
@@ -1213,7 +1379,11 @@
         "name": "手勢功能類型"
       },
       "gesture": {
-        "name": "手勢"
+        "name": "手勢",
+        "state": {
+          "off": "關閉",
+          "on": "開啟"
+        }
       },
       "gesture_value": {
         "name": "手勢動作",
@@ -1225,13 +1395,26 @@
         }
       },
       "gesture_sensitivity_value": {
-        "name": "手勢靈敏度"
+        "name": "手勢靈敏度",
+        "state": {
+          "low": "低",
+          "medium": "中",
+          "high": "高"
+        }
       },
       "inverter": {
-        "name": "變頻"
+        "name": "變頻",
+        "state": {
+          "off": "關閉",
+          "on": "開啟"
+        }
       },
       "light": {
-        "name": "燈"
+        "name": "燈",
+        "state": {
+          "off": "關閉",
+          "on": "開啟"
+        }
       },
       "humidity_mode": {
         "name": "濕度模式",
@@ -1252,7 +1435,11 @@
         "name": "遺忘無憂時間"
       },
       "light_color": {
-        "name": "燈光顏色"
+        "name": "燈光顏色",
+        "state": {
+          "warm": "暖光",
+          "off": "關閉"
+        }
       },
       "material": {
         "name": "材質"
@@ -1279,7 +1466,13 @@
           "heat": "加熱",
           "cool": "製冷",
           "waterpump": "泵浦",
-          "dhw": "DHW（生活熱水）"
+          "dhw": "DHW（生活熱水）",
+          "close_all": "關閉",
+          "heating": "暖房",
+          "bath": "安心沐浴",
+          "blowing": "吹風",
+          "ventilation": "通風",
+          "drying": "乾燥"
         }
       },
       "mode_state": {
@@ -1539,7 +1732,36 @@
           "area": "區域清掃",
           "zone_index": "區域索引",
           "zone_rect": "區域矩形",
-          "path": "路徑清掃"
+          "path": "路徑清掃",
+          "microwave": "微波",
+          "brittle": "酥脆烤",
+          "pure_steam": "純蒸",
+          "hot_steam": "熱風蒸氣",
+          "above_tube": "上管加熱",
+          "hot_wind_bake": "熱風烤",
+          "underside_tube_hot_wind_bake": "下管熱風烤",
+          "cube_baking": "立體烤",
+          "core_baking": "核心烤",
+          "total_baking": "全烤",
+          "underside_tube": "下管加熱",
+          "double_tube": "雙管加熱",
+          "revolve_bake": "旋轉烤",
+          "double_upside_tube_fan": "雙上管風扇",
+          "double_tube_fan": "雙管風扇",
+          "fast_baking": "快速烤",
+          "fast_steam": "快速蒸氣",
+          "unfreeze": "解凍",
+          "unfreeze_t": "T 解凍",
+          "zymosis": "發酵",
+          "smart_clean": "智慧清潔",
+          "scale_clean": "除垢",
+          "metal_sterilize": "金屬消毒",
+          "remove_odor": "除臭",
+          "dry": "烘乾",
+          "clean": "清潔",
+          "warm": "保溫",
+          "auto_menu": "自動選單",
+          "custom": "自訂"
         }
       },
       "speed": {
@@ -1626,7 +1848,23 @@
           "power_on": "開機",
           "cancel": "取消",
           "pause": "暫停",
-          "resume": "繼續"
+          "resume": "繼續",
+          "charge": "開始回充",
+          "charge_pause": "回充暫停",
+          "charge_continue": "繼續回充",
+          "auto_clean": "自動清掃",
+          "auto_clean_pause": "清掃暫停",
+          "auto_clean_continue": "繼續清掃",
+          "stop": "停止",
+          "work": "運作中",
+          "save_power": "節能模式",
+          "standby": "待機",
+          "open": "開門",
+          "start": "啟動",
+          "work_finish": "運作完成",
+          "order": "預約",
+          "pause_c": "暫停中",
+          "three": "三種狀態"
         }
       },
       "voice": {
@@ -1667,7 +1905,9 @@
         "state": {
           "low": "低",
           "medium": "中",
-          "high": "高"
+          "high": "高",
+          "off": "關閉",
+          "extreme": "快炒"
         }
       },
       "ptc": {
@@ -1698,7 +1938,12 @@
         "name": "加熱方向"
       },
       "light_mode": {
-        "name": "燈光模式"
+        "name": "燈光模式",
+        "state": {
+          "close_all": "關閉",
+          "night_light": "夜燈",
+          "main_light": "照明"
+        }
       },
       "bath_direction": {
         "name": "沐浴方向"
@@ -1931,6 +2176,36 @@
           "big": "大冰",
           "small": "小冰"
         }
+      },
+      "fan_level": {
+        "name": "吸力",
+        "state": {
+          "soft": "柔和",
+          "normal": "標準",
+          "high": "強力"
+        }
+      },
+      "sweep_mop_mode": {
+        "name": "清潔模式",
+        "state": {
+          "sweep_and_mop": "同時掃拖",
+          "sweep": "僅掃地",
+          "mop": "僅拖地",
+          "sweep_then_mop": "先掃後拖"
+        }
+      },
+      "wind_direction": {
+        "name": "吹風方向",
+        "state": {
+          "60": "60°",
+          "70": "70°",
+          "80": "80°",
+          "90": "90°",
+          "100": "100°",
+          "110": "110°",
+          "120": "120°",
+          "swing": "自動擺風"
+        }
       }
     },
     "sensor": {
@@ -2035,16 +2310,65 @@
         "name": "風量等級"
       },
       "mop": {
-        "name": "拖地模式"
+        "name": "拖地模式",
+        "state": {
+          "yes": "已安裝",
+          "no": "未安裝",
+          "lack_water": "缺水"
+        }
       },
       "move_direction": {
         "name": "移動方向"
       },
       "work_status": {
-        "name": "工作狀態"
+        "name": "工作狀態",
+        "state": {
+          "power_off": "關機",
+          "power_on": "開機",
+          "cancel": "取消",
+          "pause": "暫停",
+          "resume": "繼續",
+          "charge": "開始回充",
+          "charge_pause": "回充暫停",
+          "charge_continue": "繼續回充",
+          "auto_clean": "自動清掃",
+          "auto_clean_pause": "清掃暫停",
+          "auto_clean_continue": "繼續清掃",
+          "clean_pause": "清掃暫停",
+          "clean_continue": "繼續清掃",
+          "stop": "停止",
+          "work": "運作中",
+          "error": "錯誤",
+          "sleep": "休眠",
+          "relocate": "重新定位",
+          "map_searching": "正在建立地圖",
+          "clean_mop": "清洗拖布",
+          "back_clean_mop": "返回清洗拖布",
+          "clean_mop_pause": "清洗拖布暫停",
+          "manual_control": "手動控制",
+          "on_base": "位於基座",
+          "video_cruise": "影像巡航",
+          "video_cruise_pause": "影像巡航暫停",
+          "map_searching_pause": "建立地圖暫停"
+        }
       },
       "sub_work_status": {
-        "name": "子工作狀態"
+        "name": "子工作狀態",
+        "state": {
+          "free": "閒置",
+          "charging": "充電中",
+          "inject_water": "注水中",
+          "clean_mop": "清洗拖布",
+          "dry_mop": "風乾拖布",
+          "hot_dry_mop": "熱風烘乾",
+          "water_station_error": "基座錯誤",
+          "charge_finish": "充電完成",
+          "erp_mode": "節能模式",
+          "auto_clean": "自動清潔",
+          "dust_collect": "集塵",
+          "cut_hair": "基座自動清潔",
+          "map_change": "地圖管理"
+        }
       },
       "mode": {
         "name": "運轉模式"
@@ -3324,11 +3648,32 @@
           "8": "待機",
           "32": "待機"
         }
+      },
+      "sweep_mop_mode": {
+        "name": "目前清潔模式",
+        "state": {
+          "sweep_and_mop": "同時掃拖",
+          "sweep": "僅掃地",
+          "mop": "僅拖地",
+          "sweep_then_mop": "先掃後拖"
+        }
       }
     },
     "light": {
       "light": {
-        "name": "燈"
+        "name": "燈",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "night": "夜燈",
+              "read": "閱讀",
+              "mild": "柔和",
+              "life": "生活",
+              "film": "劇院",
+              "manual": "自訂"
+            }
+          }
+        }
       },
       "main_light": {
         "name": "吸頂燈"
