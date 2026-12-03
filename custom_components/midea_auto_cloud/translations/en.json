@@ -3633,6 +3633,15 @@
       }
     },
     "switch": {
+      "relay_1": {
+        "name": "Button 1"
+      },
+      "relay_2": {
+        "name": "Button 2"
+      },
+      "relay_3": {
+        "name": "Button 3"
+      },
       "efficient": {
         "name": "Low Power Insulation"
       },

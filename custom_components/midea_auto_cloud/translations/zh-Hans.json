@@ -3975,6 +3975,15 @@
       }
     },
     "switch": {
+      "relay_1": {
+        "name": "按键 1"
+      },
+      "relay_2": {
+        "name": "按键 2"
+      },
+      "relay_3": {
+        "name": "按键 3"
+      },
       "efficient": {
         "name": "低耗保温"
       },

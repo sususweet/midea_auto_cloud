@@ -19,13 +19,16 @@ Get devices from MSmartHome/Midea Meiju homes through the network and control th
 ## Currently Supported Device Types
 
 - T0x13 Electric Light
+  - Meiju virtual light (product ID `10012741`), on/off control only.
 - T0x15 Water Heater
 - T0x17 Laundry Machine
 - T0x21 Central Air Conditioning Gateway
 - T0x24 Electric Oven
 - T0x26 Bath Heater
+- T0x35 Meiju wall switches with two keys (SN8 `M0400008`) or three keys (SN8 `M0400009`). Each key in relay mode has its own on/off entity.
 - T0x3D Water Heater
 - T0x44 Smart Thermostat
+- T0x54 Meiju MHS-AC-02 temperature and humidity sensor (SN8 `402M0001`) reports temperature, relative humidity and battery level.
 - T0x5D Ice Maker
 - T0x9B Steam oven
 - T0x9C Integrated Gas Stove
@@ -59,6 +62,7 @@ Get devices from MSmartHome/Midea Meiju homes through the network and control th
 - T0xEA Rice Cooker
 - T0xED Water Softener
 - T0xFA Electric Fan
+  - Meiju virtual exhaust fan (product ID `10012742`), on/off control only.
 - T0xFB Electric Heater
 - T0xFC Air Purifier
 - T0xFD Humidifier
