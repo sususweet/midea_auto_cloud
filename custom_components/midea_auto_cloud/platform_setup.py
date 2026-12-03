@@ -47,7 +47,8 @@ async def async_setup_platform_entities(
         category = device.category if device else None
 
         config = await load_device_config(
-            hass, device_type, sn8, subtype, category, device_id=device_id
+            hass, device_type, sn8, subtype, category, device_id=device_id,
+            device=device,
         ) or {}
         entities_cfg = (config.get("entities") or {}).get(platform, {}) or {}
         manufacturer = config.get("manufacturer")
