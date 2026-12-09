@@ -54,9 +54,14 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
                     "state_class": SensorStateClass.MEASUREMENT
                 },
+                # The appliance reports water pressure as an integer in 0.1 bar
+                # steps (e.g. 14 => 1.4 bar). It is not Pa.
                 "water_gage": {
-                    "unit_of_measurement": UnitOfPressure.PA,
-                    "state_class": SensorStateClass.MEASUREMENT
+                    "device_class": SensorDeviceClass.PRESSURE,
+                    "unit_of_measurement": UnitOfPressure.BAR,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "value_scale": 0.1,
+                    "suggested_display_precision": 1,
                 },
             },
             Platform.BINARY_SENSOR: {

@@ -44,6 +44,9 @@ class MideaSensorEntity(MideaEntity, SensorEntity):
             config=config,
         )
         self._key_dynamic_unit = self._config.get("dynamic_unit")
+        # Optional scaling for devices whose raw status value is not in the
+        # unit reported by the cloud (e.g. water pressure sent in 0.1 bar steps).
+        self._value_scale = self._config.get("value_scale")
         if "suggested_display_precision" in self._config:
             self._attr_suggested_display_precision = self._config["suggested_display_precision"]
         if "options" in self._config:
@@ -82,9 +85,9 @@ class MideaSensorEntity(MideaEntity, SensorEntity):
             try:
                 # Try integer first
                 if '.' not in value:
-                    return int(value)
-                # Then float
-                return float(value)
+                    value = int(value)
+                else:
+                    value = float(value)
             except (ValueError, TypeError):
                 # If conversion fails, return None for numeric sensors
                 # or return the original string for enum sensors
@@ -93,4 +96,10 @@ class MideaSensorEntity(MideaEntity, SensorEntity):
                     return None
                 return value
                 
+        if self._value_scale is not None and isinstance(value, (int, float)):
+            try:
+                return value * float(self._value_scale)
+            except (TypeError, ValueError):
+                return value
+
         return value
