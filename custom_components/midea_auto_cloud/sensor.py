@@ -44,6 +44,13 @@ class MideaSensorEntity(MideaEntity, SensorEntity):
             config=config,
         )
         self._key_dynamic_unit = self._config.get("dynamic_unit")
+        # Optional scaling for devices whose raw status value is not in the
+        # unit reported by the cloud (e.g. water pressure sent in 0.1 bar steps).
+        self._value_scale = self._config.get("value_scale")
+        if "suggested_display_precision" in self._config:
+            self._attr_suggested_display_precision = self._config["suggested_display_precision"]
+        if "options" in self._config:
+            self._attr_options = self._config["options"]
 
     @property
     def native_unit_of_measurement(self):
@@ -68,19 +75,19 @@ class MideaSensorEntity(MideaEntity, SensorEntity):
         # Use attribute from config if available, otherwise fall back to entity_key
         attribute = self._config.get("attribute", self._entity_key)
         value = self._get_nested_value(attribute)
-        
+
         # Handle invalid string values
         if isinstance(value, str) and value.lower() in ['invalid', 'none', 'null', '']:
             return None
-            
+
         # Try to convert to number if it's a string that looks like a number
         if isinstance(value, str):
             try:
                 # Try integer first
                 if '.' not in value:
-                    return int(value)
-                # Then float
-                return float(value)
+                    value = int(value)
+                else:
+                    value = float(value)
             except (ValueError, TypeError):
                 # If conversion fails, return None for numeric sensors
                 # or return the original string for enum sensors
@@ -88,5 +95,11 @@ class MideaSensorEntity(MideaEntity, SensorEntity):
                 if device_class and "enum" not in device_class.lower():
                     return None
                 return value
-                
+
+        if self._value_scale is not None and isinstance(value, (int, float)):
+            try:
+                return value * float(self._value_scale)
+            except (TypeError, ValueError):
+                return value
+
         return value
