@@ -4,7 +4,7 @@ from homeassistant.const import Platform, UnitOfTemperature, UnitOfPower, PRECIS
     PERCENTAGE
 from ..const import CONCENTRATION_PARTS_PER_MILLION, CONCENTRATION_MICROGRAMS_PER_CUBIC_METER
 from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
-# from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.switch import SwitchDeviceClass
 
 # screen_display: Lua T_0000_AC_10006481 treats any non-nil value as LED toggle;
@@ -1389,7 +1389,7 @@ DEVICE_MAPPING = {
                         "manual": {"water_model_temperature_auto": "off", "water_temp_linkage_switch": 0}
                     },
                     "target_temperature": "water_model_temperature_set",
-                    "current_temperature": ["temperature", "small_temperature"],
+                    "current_temperature": "tw1_out_water_temp",
                     "pre_mode": "mode",
                     "aux_heat": "water_model_ptc",
                     "min_temp": 25,
@@ -1399,6 +1399,9 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.SWITCH: {
+                "water_model_power": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
                 "water_model_power_save": {
                     "device_class": SwitchDeviceClass.SWITCH,
                 },
@@ -1421,6 +1424,14 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
                     "state_class": SensorStateClass.MEASUREMENT
                 },
+                "outdoor_temperature": {
+                    "device_class": SensorDeviceClass.TEMPERATURE,
+                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "out_mode": {
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
                 "temperature": {
                     "device_class": SensorDeviceClass.TEMPERATURE,
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
@@ -1431,7 +1442,27 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": "%",
                     "state_class": SensorStateClass.MEASUREMENT
                 }
-            }
+            },
+            Platform.BINARY_SENSOR: {
+                "water_model_prevent_cold_protect": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "water_templow_protection": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "standby_anti_freezing_protection": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "dc_pump_stall_protection": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "water_switch_fault": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "water_model_mode_clash": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+            },
         }
     },
     "10693145": {
@@ -2018,6 +2049,11 @@ DEVICE_MAPPING = {
                 "follow_body_sense": {
                     "device_class": SwitchDeviceClass.SWITCH,
                     "command": {"follow_body_sense_enable": 1},
+                    "rationale": ["off", "on"],
+                },
+                "stop_warm": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "command": {"stop_warm_enable": 1},
                     "rationale": ["off", "on"],
                 },
             },

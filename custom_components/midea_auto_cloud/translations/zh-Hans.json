@@ -498,6 +498,24 @@
       },
       "filter_cleanup": {
         "name": "滤网需清洁"
+      },
+      "water_model_prevent_cold_protect": {
+        "name": "水力模块防冷保护"
+      },
+      "water_templow_protection": {
+        "name": "低温防冻保护"
+      },
+      "standby_anti_freezing_protection": {
+        "name": "待机防冻保护"
+      },
+      "dc_pump_stall_protection": {
+        "name": "水泵堵转保护"
+      },
+      "water_switch_fault": {
+        "name": "水流开关故障"
+      },
+      "water_model_mode_clash": {
+        "name": "水力模块模式冲突"
       }
     },
     "climate": {
@@ -3657,6 +3675,9 @@
           "8": "待机",
           "32": "待机"
         }
+      },
+      "out_mode": {
+        "name": "外机运行模式"
       }
     },
     "light": {
@@ -5279,6 +5300,9 @@
       },
       "turbo": {
         "name": "加速"
+      },
+      "stop_warm": {
+        "name": "本房间采暖"
       }
     },
     "text": {

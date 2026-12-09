@@ -478,6 +478,24 @@
       },
       "filter_cleanup": {
         "name": "濾網需要清潔"
+      },
+      "water_model_prevent_cold_protect": {
+        "name": "水力模組防冷保護"
+      },
+      "water_templow_protection": {
+        "name": "低溫防凍保護"
+      },
+      "standby_anti_freezing_protection": {
+        "name": "待機防凍保護"
+      },
+      "dc_pump_stall_protection": {
+        "name": "水泵堵轉保護"
+      },
+      "water_switch_fault": {
+        "name": "水流開關故障"
+      },
+      "water_model_mode_clash": {
+        "name": "水力模組模式衝突"
       }
     },
     "climate": {
@@ -3324,6 +3342,9 @@
           "8": "待機",
           "32": "待機"
         }
+      },
+      "out_mode": {
+        "name": "外機運行模式"
       }
     },
     "light": {
@@ -4937,6 +4958,9 @@
       },
       "turbo": {
         "name": "渦輪"
+      },
+      "stop_warm": {
+        "name": "本房間採暖"
       }
     },
     "text": {
