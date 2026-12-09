@@ -8,6 +8,18 @@ DEVICE_MAPPING = {
         "rationale": ["off", "on"],
         "queries": [{}],
         "entities": {
+            Platform.NUMBER: {
+                "current_heat_set_temperature": {
+                    "min": 25,
+                    "max": 80,
+                    "step": 1,
+                },
+                "current_bath_set_temperature": {
+                    "min": 25,
+                    "max": 80,
+                    "step": 1,
+                },
+            },
             Platform.SWITCH: {
                 "winter_mode": {
                     "device_class": SwitchDeviceClass.SWITCH,
@@ -32,16 +44,6 @@ DEVICE_MAPPING = {
                 "fan_output": {
                     "device_class": SensorDeviceClass.ENUM,
                 },
-                "current_heat_set_temperature": {
-                    "device_class": SensorDeviceClass.TEMPERATURE,
-                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
-                    "state_class": SensorStateClass.MEASUREMENT
-                },
-                "current_bath_set_temperature": {
-                    "device_class": SensorDeviceClass.TEMPERATURE,
-                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
-                    "state_class": SensorStateClass.MEASUREMENT
-                },
                 "heat_out_water_temperature": {
                     "device_class": SensorDeviceClass.TEMPERATURE,
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
@@ -52,9 +54,14 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
                     "state_class": SensorStateClass.MEASUREMENT
                 },
+                # The appliance reports water pressure as an integer in 0.1 bar
+                # steps (e.g. 14 => 1.4 bar). It is not Pa.
                 "water_gage": {
-                    "unit_of_measurement": UnitOfPressure.PA,
-                    "state_class": SensorStateClass.MEASUREMENT
+                    "device_class": SensorDeviceClass.PRESSURE,
+                    "unit_of_measurement": UnitOfPressure.BAR,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "value_scale": 0.1,
+                    "suggested_display_precision": 1,
                 },
             },
             Platform.BINARY_SENSOR: {
