@@ -203,6 +203,9 @@
       }
     },
     "binary_sensor": {
+      "filter_box_need_clean": {
+        "name": "過濾盒需清理"
+      },
       "device_status": {
         "name": "裝置狀態"
       },
@@ -797,6 +800,209 @@
       }
     },
     "select": {
+      "tdh12k700_program": {
+        "name": "程序",
+        "state": {
+          "mixed_wash": "混合洗",
+          "blue_oxygen_wash": "藍氧護色洗滌",
+          "clean_stains": "淨漬洗",
+          "fast_wash": "快洗15分鐘",
+          "fast_wash_30": "速洗30分鐘",
+          "water_intelligent": "Auto智洗",
+          "wool": "羊毛洗",
+          "down_jacket": "羽絨服洗",
+          "sterilization_wash": "除菌洗",
+          "tub_clean": "筒自潔",
+          "single_dehytration": "單脫水",
+          "wash_dry_59": "59分鐘洗烘",
+          "wash_dry_90": "90分鐘洗烘",
+          "mixed_wash_dry": "混合洗烘",
+          "blue_oxygen_wash_dry": "藍氧護色洗烘",
+          "cold_wash_dry": "冷水洗烘",
+          "stain_wash_dry": "淨漬洗烘",
+          "down_jacket_wash_dry": "羽絨服洗烘",
+          "wool_wash_dry": "羊毛洗烘",
+          "whites_wash_dry": "白衣淨洗烘",
+          "auto_wash_dry": "Auto智洗烘",
+          "mixed_dry": "混合烘乾",
+          "dry_3kg": "3公斤烘乾",
+          "auto_dry": "Auto智烘",
+          "wool_dry": "羊毛烘乾",
+          "down_jacket_dry": "羽絨服烘乾",
+          "hygiene_dry": "除菌烘乾",
+          "baby_clothes_dry": "嬰兒服烘乾",
+          "timed_dry": "定時烘",
+          "quilt_care": "曬被子",
+          "down_jacket_care": "羽絨服護理",
+          "silk_care": "絲綢護理",
+          "outdoor_care": "衝鋒衣護理",
+          "warm_clothes": "熱風暖衣",
+          "trench_coat_care": "風衣護理",
+          "pet_care": "萌寵護理",
+          "blue_oxygen_deodorize": "藍氧祛味",
+          "jean": "牛仔洗",
+          "bedding_light_wash": "大件春夏洗滌",
+          "bedding_heavy_wash": "大件秋冬洗滌",
+          "underwear": "內衣洗",
+          "sport_clothes": "運動服洗",
+          "shirt": "襯衫洗",
+          "cotton": "棉麻洗",
+          "jacket": "衝鋒衣洗",
+          "baby_clothes": "嬰兒服洗",
+          "silk": "絲綢洗",
+          "steep": "浸泡洗",
+          "sanitize": "消毒洗",
+          "cold_wash": "冷水洗",
+          "whites_wash": "白衣淨洗滌",
+          "new_clothes_wash": "新衣洗",
+          "eco": "節能洗",
+          "rinsing_dehydration": "漂洗加脫水",
+          "denim_wash_dry": "牛仔洗烘",
+          "underwear_wash_dry": "內衣洗烘",
+          "towel_wash_dry": "毛巾浴巾洗烘",
+          "quick_dry_fabric_wash_dry": "速乾衣洗烘",
+          "yoga_wash_dry": "瑜伽服洗烘",
+          "sportswear_wash_dry": "運動服洗烘",
+          "shirt_wash_dry": "襯衫洗烘",
+          "cotton_wash_dry": "棉麻洗烘",
+          "outdoor_wash_dry": "衝鋒衣洗烘",
+          "baby_clothes_wash_dry": "嬰兒服洗烘",
+          "wash_dry_5kg": "5公斤洗烘",
+          "hygiene_wash_dry": "除菌洗烘",
+          "silk_wash_dry": "絲綢洗烘",
+          "bedding_light_wash_dry": "大件春夏洗烘",
+          "bedding_heavy_wash_dry": "大件秋冬洗烘",
+          "denim_dry": "牛仔烘乾",
+          "underwear_dry": "內衣烘乾",
+          "sportswear_dry": "運動服烘乾",
+          "shirt_dry": "襯衫烘乾",
+          "bedding_light_dry": "大件春夏烘乾",
+          "bedding_heavy_dry": "大件秋冬烘乾",
+          "cotton_dry": "棉麻烘乾",
+          "outdoor_dry": "衝鋒衣烘乾",
+          "silk_dry": "絲綢烘乾",
+          "small_load_dry": "小件烘乾",
+          "quick_dry": "快烘",
+          "towel_dry": "毛巾浴巾烘乾",
+          "plush_care": "毛絨玩具護理",
+          "suit_care": "西裝護理",
+          "wool_care": "羊毛護理",
+          "warm_baby_clothes": "嬰童暖衣",
+          "wool_coat_care": "毛呢護理",
+          "silk_quilt_care": "蠶絲被護理",
+          "shirt_care": "襯衫護理",
+          "hygiene_care": "除菌除蟎護理",
+          "cool_air_refresh": "冷風清新"
+        }
+      },
+      "tdh12k700_dryer": {
+        "name": "烘乾檔位",
+        "state": {
+          "off": "關閉",
+          "smart": "智能"
+        }
+      },
+      "tdh12k700_softener": {
+        "name": "柔順劑",
+        "state": {
+          "off": "關閉",
+          "smart": "智能",
+          "l1": "少量",
+          "l2": "中等",
+          "l3": "多量"
+        }
+      },
+      "tdh12k700_stains": {
+        "name": "污漬類型",
+        "state": {
+          "off": "關閉",
+          "grass": "草漬",
+          "mud": "泥漬",
+          "blood": "血漬",
+          "coffee": "咖啡漬",
+          "wine": "酒漬",
+          "sweat": "汗漬",
+          "tea": "茶漬",
+          "oil": "油漬",
+          "ketchup": "番茄醬",
+          "sauce": "醬漬",
+          "makeup": "妝漬",
+          "fruit": "果漬",
+          "watercolor": "水彩筆",
+          "dragon_fruit": "火龍果",
+          "bean_paste": "豆瓣醬",
+          "oil_pastel": "油畫棒",
+          "milk_tea": "奶茶",
+          "urine": "尿漬",
+          "baby_food": "嬰兒食物",
+          "cola": "可樂",
+          "vinegar": "醋",
+          "milk": "奶漬",
+          "egg": "蛋漬",
+          "curry": "咖喱",
+          "strawberry": "草莓",
+          "hot_pot": "火鍋",
+          "chili_sauce": "辣椒醬",
+          "watermelon": "西瓜汁",
+          "carrot_puree": "胡蘿蔔泥",
+          "iodine": "碘伏"
+        }
+      },
+      "tdh12k700_temperature": {
+        "name": "溫度",
+        "state": {
+          "cold_water": "冷水",
+          "20c": "20 ℃",
+          "30c": "30 ℃",
+          "40c": "40 ℃",
+          "60c": "60 ℃",
+          "95c": "95 ℃"
+        }
+      },
+      "tndd20_program": {
+        "name": "洗滌程序",
+        "state": {
+          "standard": "標準",
+          "fast_wash": "快洗",
+          "underwear": "文胸",
+          "baby_clothes": "嬰兒服",
+          "socks": "襪子",
+          "underpants": "內褲",
+          "single_dehytration": "單脫水",
+          "self_wash_5": "筒自潔",
+          "single_drying": "單烘乾",
+          "clean_stains": "特漬洗",
+          "cold_wash": "冷水洗",
+          "small_wash_dry": "小件智洗烘",
+          "cook_wash": "高溫煮洗",
+          "rinsing_dehydration": "漂洗加脫水",
+          "water_ssp": "深度潔筒",
+          "baby_clothes_dry": "嬰童服烘",
+          "hot_wind_dry": "熱風暖衣"
+        }
+      },
+      "washer_rinse_count": {
+        "name": "漂洗次數",
+        "state": {
+          "1_time": "1 次",
+          "2_times": "2 次",
+          "3_times": "3 次",
+          "4_times": "4 次"
+        }
+      },
+      "db_drying_options": {
+        "name": "烘乾檔位"
+      },
+      "washer_detergent_dose": {
+        "name": "洗衣液",
+        "state": {
+          "off": "關閉",
+          "smart": "智能",
+          "l1": "少量",
+          "l2": "中等",
+          "l3": "多量"
+        }
+      },
       "smelly_threshold": {
         "name": "異味閾值",
         "state": {
@@ -1934,6 +2140,12 @@
       }
     },
     "sensor": {
+      "db_wash_stage_code": {
+        "name": "洗滌階段代碼"
+      },
+      "program_code": {
+        "name": "程序代碼"
+      },
       "current_water_temperature": {
         "name": "目前水溫"
       },
@@ -3633,6 +3845,9 @@
       }
     },
     "switch": {
+      "turbo_dry": {
+        "name": "快速烘乾"
+      },
       "efficient": {
         "name": "低功率保溫"
       },

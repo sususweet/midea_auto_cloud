@@ -45,6 +45,15 @@ LAMP_CONTROL_STATUS_EXCLUDE = frozenset({
     "temperature_beep",
 })
 
+_TDH12K700_SUBTYPE = "12866"
+_TNDD20_SUBTYPE = "13113"
+
+# These codecs accept both symbolic program names and integer program IDs.
+_NUMERIC_PROGRAM_FIELDS = {
+    (0xDB, _TDH12K700_SUBTYPE): "program",
+    (0xD9, _TNDD20_SUBTYPE): "db_program",
+}
+
 
 class MiedaDevice(threading.Thread):
     def __init__(self,
@@ -124,15 +133,6 @@ class MiedaDevice(threading.Thread):
                 f"Failed to init Lua runtime for {self._device_name}: {e}"
             )
             self._lua_runtime = None
-
-    def _handle_t0xd9_db_location_selection(self, status, value):
-        # 处理T0xD9复式洗衣机的db_location_selection更新
-        if value == "left":
-            status["db_location"] = 1
-            self._attributes["db_location"] = 1
-        elif value == "right":
-            status["db_location"] = 2
-            self._attributes["db_location"] = 2
 
     def _adjust_t0xd9_db_location_based_on_position(self, status=None):
         # 根据db_position调整T0xD9复式洗衣机的db_location
@@ -366,9 +366,17 @@ class MiedaDevice(threading.Thread):
         """
         nested = {}
         attrs = self._attributes if isinstance(self._attributes, dict) else {}
+        numeric_program = _NUMERIC_PROGRAM_FIELDS.get(
+            (self._device_type, str(self._subtype))
+        )
         for key, value in attributes.items():
             existing = self._get_existing_attr_value(attrs, key)
-            if isinstance(existing, str) and not isinstance(value, (str, dict, list)):
+            keep_integer = key == numeric_program and type(value) is int
+            if (
+                not keep_integer
+                and isinstance(existing, str)
+                and not isinstance(value, (str, dict, list))
+            ):
                 value = str(value)
 
             if "." not in key:
@@ -420,101 +428,71 @@ class MiedaDevice(threading.Thread):
         }
 
     async def set_attribute(self, attribute, value) -> bool:
-        if self._has_attribute(attribute):
-            new_status = {}
-            for attr in self._centralized:
-                new_status[attr] = self._attributes.get(attr)
-            new_status[attribute] = value
-
-            # 针对T0xD9复式洗衣机，当本地变更 db_location_selection 时，调整 db_location
-            if self._device_type == 0xD9:
-                if attribute == "db_location_selection":
-                    self._handle_t0xd9_db_location_selection(new_status, value)
-                # 非 db_location_selection 更新，根据 db_position 设置 db_location
-                else:
-                    self._adjust_t0xd9_db_location_based_on_position(new_status)
-
-            # Convert dot-notation attributes to nested structure for transmission
-            nested_status = self._convert_to_nested_structure(new_status)
-
-            status_for_lua = self._status_for_lua_control(new_status)
-
-            if self._lua_runtime is not None:
-                try:
-                    if set_cmd := await self._lua_runtime.async_build_control(
-                        nested_status, status=status_for_lua
-                    ):
-                        return await self._build_send(set_cmd)
-                except Exception as e:
-                    MideaLogger.debug(f"LuaRuntimeError in set_attribute {nested_status}: {repr(e)}")
-                    traceback.print_exc()
-
-            cloud = self._cloud
-            if cloud and hasattr(cloud, "send_device_control"):
-                if isinstance(cloud, MSmartHomeCloud):
-                    return await cloud.send_device_control(
-                        appliance_code=self._device_id,
-                        device_type=self.device_type,
-                        sn=self.sn,
-                        model_number=self.subtype,
-                        manufacturer_code=self._manufacturer_code,
-                        control=nested_status,
-                        status=status_for_lua)
-                elif isinstance(cloud, MeijuCloud):
-                    return await cloud.send_device_control(self._device_id, control=nested_status, status=status_for_lua)
-            return False
-        return True
+        return await self.set_attributes({attribute: value})
 
     async def set_attributes(self, attributes) -> bool:
-        """下发控制。返回控制是否送达（云端确认/设备应答），供调用方上报失败。"""
-        new_status = {}
-        for attr in self._centralized:
-            new_status[attr] = self._attributes.get(attr)
-        has_new = False
-        for attribute, value in attributes.items():
-            if self._has_attribute(attribute):
-                has_new = True
-                new_status[attribute] = value
+        """Send known attributes and report whether the command was delivered."""
+        updates = {
+            attribute: value
+            for attribute, value in attributes.items()
+            if self._has_attribute(attribute)
+        }
+        if not updates:
+            return True
+        new_status = {attr: self._attributes.get(attr) for attr in self._centralized}
+        new_status.update(updates)
 
-        # 针对T0xD9复式洗衣机，根据 db_location_selection 调整 db_location
+        selected_drum = None
         if self._device_type == 0xD9:
-            if "db_location_selection" in attributes:
-                location_selection = attributes["db_location_selection"]
-                self._handle_t0xd9_db_location_selection(new_status, location_selection)
+            if "db_location_selection" in updates:
+                selected_drum = {"left": 1, "right": 2}.get(updates["db_location_selection"])
+                if selected_drum is not None:
+                    new_status["db_location"] = selected_drum
             else:
-                # 非 db_location_selection 更新，根据 db_position 设置 db_location
                 self._adjust_t0xd9_db_location_based_on_position(new_status)
 
-        # Convert dot-notation attributes to nested structure for transmission
         nested_status = self._convert_to_nested_structure(new_status)
-        status_for_lua = self._status_for_lua_control(new_status)
+        subtype = str(self._subtype)
+        if self._device_type == 0xD9 and subtype == _TNDD20_SUBTYPE:
+            # The D9 codec adds this when building a local frame. Supply it
+            # for cloud Lua as well when the local codec is unavailable.
+            nested_status.setdefault("bucket", "db")
+        if (
+            self._device_type == 0xDB
+            and subtype == _TDH12K700_SUBTYPE
+            and "turbo_dry" in updates
+        ):
+            # The K700 codec only writes the turbo setting in its extended frame.
+            nested_status["protocol_v"] = 2
+        sent = await self._send_control(nested_status, self._status_for_lua_control(new_status))
+        if sent and selected_drum is not None:
+            # Keep subsequent writes on the previous drum if selection failed.
+            self._attributes["db_location"] = selected_drum
+        return sent
 
-        if has_new:
-            if self._lua_runtime is not None:
-                try:
-                    if set_cmd := await self._lua_runtime.async_build_control(
-                        nested_status, status=status_for_lua
-                    ):
-                        return await self._build_send(set_cmd)
-                except Exception as e:
-                    MideaLogger.debug(f"LuaRuntimeError in set_attributes {nested_status}: {repr(e)}")
-                    traceback.print_exc()
+    async def _send_control(self, control: dict, status: dict) -> bool:
+        if self._lua_runtime is not None:
+            try:
+                if set_cmd := await self._lua_runtime.async_build_control(control, status=status):
+                    return await self._build_send(set_cmd)
+            except Exception as e:
+                MideaLogger.debug(f"LuaRuntimeError in set_attributes {control}: {repr(e)}")
+                traceback.print_exc()
 
-            cloud = self._cloud
-            if cloud and hasattr(cloud, "send_device_control"):
-                if isinstance(cloud, MSmartHomeCloud):
-                    return await cloud.send_device_control(
-                        appliance_code=self._device_id,
-                        device_type=self.device_type,
-                        sn=self.sn,
-                        model_number=self.subtype,
-                        manufacturer_code=self._manufacturer_code,
-                        control=nested_status,
-                        status=status_for_lua)
-                elif isinstance(cloud, MeijuCloud):
-                    return await cloud.send_device_control(self._device_id, control=nested_status, status=status_for_lua)
-            return False
-        return True
+        cloud = self._cloud
+        if isinstance(cloud, MSmartHomeCloud):
+            return await cloud.send_device_control(
+                appliance_code=self._device_id,
+                device_type=self.device_type,
+                sn=self.sn,
+                model_number=self.subtype,
+                manufacturer_code=self._manufacturer_code,
+                control=control,
+                status=status,
+            )
+        if isinstance(cloud, MeijuCloud):
+            return await cloud.send_device_control(self._device_id, control=control, status=status)
+        return False
 
     def set_ip_address(self, ip_address):
         MideaLogger.debug(f"Update IP address to {ip_address}")

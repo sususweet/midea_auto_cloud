@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from homeassistant.const import Platform, UnitOfElectricPotential, UnitOfTemperature, UnitOfTime
 from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
@@ -1337,3 +1339,182 @@ DEVICE_MAPPING = {
     },
 }
 
+
+# Little Swan TDH12K700. The same program name can select a different wire ID
+# in Wash, Wash & Dry, Dry, and Care. Use the codec's symbolic values where
+# available so the select also follows changes made from the dial or app.
+_TDH12K700_PROGRAMS = {
+    "mixed_wash": "water_mixed_wash",
+    "blue_oxygen_wash": 164,
+    "clean_stains": "clean_stains",
+    "fast_wash": "fast_wash",
+    "fast_wash_30": "fast_wash_30",
+    "water_intelligent": "water_intelligent",
+    "wool": "green_wool",
+    "down_jacket": "down_jacket",
+    "sterilization_wash": "enzyme",
+    "tub_clean": "water_ssp",
+    "single_dehytration": "single_dehytration",
+    "wash_dry_59": 91,
+    "wash_dry_90": 74,
+    "mixed_wash_dry": 70,
+    "blue_oxygen_wash_dry": 71,
+    "cold_wash_dry": 79,
+    "stain_wash_dry": 72,
+    "down_jacket_wash_dry": 75,
+    "wool_wash_dry": 73,
+    "whites_wash_dry": 78,
+    "auto_wash_dry": 94,
+    "mixed_dry": 166,
+    "dry_3kg": 167,
+    "auto_dry": 222,
+    "wool_dry": 168,
+    "down_jacket_dry": 169,
+    "hygiene_dry": 174,
+    "baby_clothes_dry": 172,
+    "timed_dry": 175,
+    "quilt_care": 187,
+    "down_jacket_care": 178,
+    "silk_care": 179,
+    "outdoor_care": 180,
+    "warm_clothes": 189,
+    "trench_coat_care": 183,
+    "pet_care": 191,
+    "blue_oxygen_deodorize": 227,
+    "jean": "jean",
+    "bedding_light_wash": 220,
+    "bedding_heavy_wash": 223,
+    "underwear": "water_underwear",
+    "sport_clothes": "sport_clothes",
+    "shirt": "fast_wash_60",
+    "cotton": "new_water_cotton",
+    "jacket": "jacket",
+    "baby_clothes": "water_cotton",
+    "silk": "silk",
+    "steep": "water_steep",
+    "sanitize": "sterilize_wash",
+    "cold_wash": "water_cold_wash",
+    "whites_wash": "white_clothes_clean",
+    "new_clothes_wash": "new_clothes_wash",
+    "eco": "water_eco",
+    "rinsing_dehydration": "rinsing_dehydration",
+    "denim_wash_dry": 88,
+    "underwear_wash_dry": 89,
+    "towel_wash_dry": 95,
+    "quick_dry_fabric_wash_dry": 225,
+    "yoga_wash_dry": 226,
+    "sportswear_wash_dry": 90,
+    "shirt_wash_dry": 83,
+    "cotton_wash_dry": 84,
+    "outdoor_wash_dry": 85,
+    "baby_clothes_wash_dry": 86,
+    "wash_dry_5kg": 92,
+    "hygiene_wash_dry": 77,
+    "silk_wash_dry": 87,
+    "bedding_light_wash_dry": 221,
+    "bedding_heavy_wash_dry": 224,
+    "denim_dry": 177,
+    "underwear_dry": 176,
+    "sportswear_dry": 182,
+    "shirt_dry": 171,
+    "bedding_light_dry": 228,
+    "bedding_heavy_dry": 229,
+    "cotton_dry": 181,
+    "outdoor_dry": 173,
+    "silk_dry": 184,
+    "small_load_dry": 188,
+    "quick_dry": 219,
+    "towel_dry": 216,
+    "plush_care": 192,
+    "suit_care": 193,
+    "wool_care": 195,
+    "warm_baby_clothes": 194,
+    "wool_coat_care": 198,
+    "silk_quilt_care": 199,
+    "shirt_care": 185,
+    "hygiene_care": 196,
+    "cool_air_refresh": 190,
+}
+
+_TDH12K700_STAINS = {
+    "off": 0,
+    "grass": 1,
+    "mud": 2,
+    "blood": 3,
+    "coffee": 5,
+    "wine": 6,
+    "sweat": 7,
+    "tea": 80,
+    "oil": 81,
+    "ketchup": 82,
+    "sauce": 83,
+    "makeup": 84,
+    "fruit": 85,
+    "watercolor": 86,
+    "dragon_fruit": 87,
+    "bean_paste": 88,
+    "oil_pastel": 89,
+    "milk_tea": 90,
+    "urine": 91,
+    "baby_food": 92,
+    "cola": 94,
+    "vinegar": 95,
+    "milk": 96,
+    "egg": 97,
+    "curry": 98,
+    "strawberry": 99,
+    "hot_pot": 100,
+    "chili_sauce": 101,
+    "watermelon": 102,
+    "carrot_puree": 103,
+    "iodine": 104,
+}
+
+# Reuse common washer entities, overriding the controls with model-specific
+# options. The vendor varies the allowed subset with the current program.
+_TDH12K700 = deepcopy(DEVICE_MAPPING["default_front_load_washer"])
+_TDH12K700_ENTITIES = _TDH12K700["entities"]
+_TDH12K700_ENTITIES[Platform.BINARY_SENSOR].pop("door_status")
+_TDH12K700_ENTITIES[Platform.BINARY_SENSOR].update({
+    "softener_lack": {"device_class": BinarySensorDeviceClass.PROBLEM},
+    "filter_box_need_clean": {"device_class": BinarySensorDeviceClass.PROBLEM},
+})
+_TDH12K700_SELECTS = _TDH12K700_ENTITIES[Platform.SELECT]
+_TDH12K700_SELECTS.pop("mode")  # factory/service modes are not consumer controls
+_TDH12K700_SELECTS["program"] = {
+    "translation_key": "tdh12k700_program",
+    "options": {name: {"program": code} for name, code in _TDH12K700_PROGRAMS.items()},
+}
+_TDH12K700_SELECTS["soak_count"]["translation_key"] = "washer_rinse_count"
+_TDH12K700_SELECTS["detergent"]["options"].pop("l4")
+_TDH12K700_SELECTS["detergent"]["translation_key"] = "washer_detergent_dose"
+_TDH12K700_SELECTS["softener"] = {
+    "translation_key": "tdh12k700_softener",
+    "options": {
+        "smart": {"softener": "1"},
+        "off": {"softener": "0"},
+        "l1": {"softener": "2"},
+        "l2": {"softener": "3"},
+        "l3": {"softener": "4"},
+    },
+}
+_TDH12K700_SELECTS["temperature"]["translation_key"] = "tdh12k700_temperature"
+_TDH12K700_SELECTS["stains"] = {
+    "translation_key": "tdh12k700_stains",
+    "options": {name: {"stains": str(code)} for name, code in _TDH12K700_STAINS.items()},
+}
+_TDH12K700_SELECTS["dryer"] = {
+    "translation_key": "tdh12k700_dryer",
+    "icon": "mdi:tumble-dryer",
+    # 0 and 1 are the dryer states confirmed on this model. Timed Dry
+    # is provided separately by the program selector.
+    "options": {
+        "off": {"dryer": "0"},
+        "smart": {"dryer": "1"},
+    },
+}
+_TDH12K700_ENTITIES[Platform.SWITCH]["turbo_dry"] = {
+    "device_class": SwitchDeviceClass.SWITCH,
+}
+_TDH12K700_ENTITIES[Platform.SENSOR]["program_code"] = {"attribute": "program"}
+DEVICE_MAPPING[("subtype", "12866")] = _TDH12K700
