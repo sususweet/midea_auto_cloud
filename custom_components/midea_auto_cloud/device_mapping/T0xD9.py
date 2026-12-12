@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from homeassistant.const import Platform, UnitOfElectricPotential, UnitOfTemperature, UnitOfTime
 from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
@@ -680,3 +682,38 @@ DEVICE_MAPPING["38135636"] = {
 
 # subtype fallback for the same cute-duo three-tub protocol.
 DEVICE_MAPPING[("subtype", "13363")] = DEVICE_MAPPING["38135636"]
+
+
+# Little Swan TNDD20-08AIDE. Both drums use the same program and setting table.
+# Keep the selected-drum entities and their IDs from the default profile.
+_TNDD20 = deepcopy(DEVICE_MAPPING["default"])
+_TNDD20_SELECTS = _TNDD20["entities"][Platform.SELECT]
+_TNDD20_SELECTS["db_program"] = {
+    "translation_key": "tndd20_program",
+    "options": {
+        "standard": {"db_program": "standard"},
+        "fast_wash": {"db_program": 137},
+        "underwear": {"db_program": "underwear"},
+        "baby_clothes": {"db_program": "baby_clothes"},
+        "socks": {"db_program": 148},
+        "underpants": {"db_program": 156},
+        "single_dehytration": {"db_program": "single_dehytration"},
+        "self_wash_5": {"db_program": "self_wash_5"},
+        "single_drying": {"db_program": "single_drying"},
+        "clean_stains": {"db_program": "clean_stains"},
+        "cold_wash": {"db_program": "cold_wash"},
+        "small_wash_dry": {"db_program": 138},
+        "cook_wash": {"db_program": "cook_wash"},
+        "rinsing_dehydration": {"db_program": "rinsing_dehydration"},
+        "water_ssp": {"db_program": "water_ssp"},
+        "baby_clothes_dry": {"db_program": 151},
+        "hot_wind_dry": {"db_program": 153},
+    },
+}
+_TNDD20_SELECTS["db_temperature"]["options"]["冷水"]["db_temperature"] = 1
+_TNDD20_SELECTS["db_rinse_count"]["translation_key"] = "washer_rinse_count"
+_TNDD20_SELECTS["db_dry"]["translation_key"] = "db_drying_options"
+_TNDD20["entities"][Platform.SENSOR]["db_progress"] = {
+    "translation_key": "db_wash_stage_code",
+}
+DEVICE_MAPPING[("subtype", "13113")] = _TNDD20

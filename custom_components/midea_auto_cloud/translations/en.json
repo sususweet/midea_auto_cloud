@@ -203,6 +203,9 @@
       }
     },
     "binary_sensor": {
+      "filter_box_need_clean": {
+        "name": "Lint filter needs cleaning"
+      },
       "device_status": {
         "name": "Device Status"
       },
@@ -797,6 +800,209 @@
       }
     },
     "select": {
+      "tdh12k700_program": {
+        "name": "Program",
+        "state": {
+          "mixed_wash": "Mixed wash",
+          "blue_oxygen_wash": "Blue Oxygen wash",
+          "clean_stains": "Stain removal wash",
+          "fast_wash": "Quick wash, 15 min",
+          "fast_wash_30": "Quick wash, 30 min",
+          "water_intelligent": "Auto wash",
+          "wool": "Wool wash",
+          "down_jacket": "Down jacket wash",
+          "sterilization_wash": "Hygiene wash",
+          "tub_clean": "Drum clean",
+          "single_dehytration": "Spin only",
+          "wash_dry_59": "Wash & dry, 59 min",
+          "wash_dry_90": "Wash & dry, 90 min",
+          "mixed_wash_dry": "Mixed wash & dry",
+          "blue_oxygen_wash_dry": "Blue Oxygen wash & dry",
+          "cold_wash_dry": "Cold wash & dry",
+          "stain_wash_dry": "Stain removal wash & dry",
+          "down_jacket_wash_dry": "Down jacket wash & dry",
+          "wool_wash_dry": "Wool wash & dry",
+          "whites_wash_dry": "Whites wash & dry",
+          "auto_wash_dry": "Auto wash & dry",
+          "mixed_dry": "Mixed dry",
+          "dry_3kg": "3 kg dry",
+          "auto_dry": "Auto dry",
+          "wool_dry": "Wool dry",
+          "down_jacket_dry": "Down jacket dry",
+          "hygiene_dry": "Hygiene dry",
+          "baby_clothes_dry": "Baby clothes dry",
+          "timed_dry": "Timed dry",
+          "quilt_care": "Quilt airing",
+          "down_jacket_care": "Down jacket care",
+          "silk_care": "Silk care",
+          "outdoor_care": "Outdoor jacket care",
+          "warm_clothes": "Warm clothes",
+          "trench_coat_care": "Trench coat care",
+          "pet_care": "Pet items care",
+          "blue_oxygen_deodorize": "Blue Oxygen deodorize",
+          "jean": "Denim wash",
+          "bedding_light_wash": "Light bedding wash",
+          "bedding_heavy_wash": "Heavy bedding wash",
+          "underwear": "Underwear wash",
+          "sport_clothes": "Sportswear wash",
+          "shirt": "Shirt wash",
+          "cotton": "Cotton and linen wash",
+          "jacket": "Outdoor jacket wash",
+          "baby_clothes": "Baby clothes wash",
+          "silk": "Silk wash",
+          "steep": "Soak wash",
+          "sanitize": "Sanitize wash",
+          "cold_wash": "Cold wash",
+          "whites_wash": "Whites wash",
+          "new_clothes_wash": "New clothes wash",
+          "eco": "Eco wash",
+          "rinsing_dehydration": "Rinse and spin",
+          "denim_wash_dry": "Denim wash & dry",
+          "underwear_wash_dry": "Underwear wash & dry",
+          "towel_wash_dry": "Towel wash & dry",
+          "quick_dry_fabric_wash_dry": "Quick-dry fabric wash & dry",
+          "yoga_wash_dry": "Yoga wear wash & dry",
+          "sportswear_wash_dry": "Sportswear wash & dry",
+          "shirt_wash_dry": "Shirt wash & dry",
+          "cotton_wash_dry": "Cotton and linen wash & dry",
+          "outdoor_wash_dry": "Outdoor jacket wash & dry",
+          "baby_clothes_wash_dry": "Baby clothes wash & dry",
+          "wash_dry_5kg": "5 kg wash & dry",
+          "hygiene_wash_dry": "Hygiene wash & dry",
+          "silk_wash_dry": "Silk wash & dry",
+          "bedding_light_wash_dry": "Light bedding wash & dry",
+          "bedding_heavy_wash_dry": "Heavy bedding wash & dry",
+          "denim_dry": "Denim dry",
+          "underwear_dry": "Underwear dry",
+          "sportswear_dry": "Sportswear dry",
+          "shirt_dry": "Shirt dry",
+          "bedding_light_dry": "Light bedding dry",
+          "bedding_heavy_dry": "Heavy bedding dry",
+          "cotton_dry": "Cotton and linen dry",
+          "outdoor_dry": "Outdoor jacket dry",
+          "silk_dry": "Silk dry",
+          "small_load_dry": "Small load dry",
+          "quick_dry": "Quick dry",
+          "towel_dry": "Towel dry",
+          "plush_care": "Plush toy care",
+          "suit_care": "Suit care",
+          "wool_care": "Wool care",
+          "warm_baby_clothes": "Warm baby clothes",
+          "wool_coat_care": "Wool coat care",
+          "silk_quilt_care": "Silk quilt care",
+          "shirt_care": "Shirt care",
+          "hygiene_care": "Hygiene care",
+          "cool_air_refresh": "Cool air refresh"
+        }
+      },
+      "tdh12k700_dryer": {
+        "name": "Dryer",
+        "state": {
+          "off": "Off",
+          "smart": "Smart"
+        }
+      },
+      "tdh12k700_softener": {
+        "name": "Softener",
+        "state": {
+          "off": "Off",
+          "smart": "Smart",
+          "l1": "Low",
+          "l2": "Medium",
+          "l3": "High"
+        }
+      },
+      "tdh12k700_stains": {
+        "name": "Stain type",
+        "state": {
+          "off": "Off",
+          "grass": "Grass",
+          "mud": "Mud",
+          "blood": "Blood",
+          "coffee": "Coffee",
+          "wine": "Wine",
+          "sweat": "Sweat",
+          "tea": "Tea",
+          "oil": "Oil",
+          "ketchup": "Ketchup",
+          "sauce": "Sauce",
+          "makeup": "Makeup",
+          "fruit": "Fruit",
+          "watercolor": "Watercolor",
+          "dragon_fruit": "Dragon fruit",
+          "bean_paste": "Bean paste",
+          "oil_pastel": "Oil pastel",
+          "milk_tea": "Milk tea",
+          "urine": "Urine",
+          "baby_food": "Baby food",
+          "cola": "Cola",
+          "vinegar": "Vinegar",
+          "milk": "Milk",
+          "egg": "Egg",
+          "curry": "Curry",
+          "strawberry": "Strawberry",
+          "hot_pot": "Hot pot",
+          "chili_sauce": "Chili sauce",
+          "watermelon": "Watermelon",
+          "carrot_puree": "Carrot purée",
+          "iodine": "Iodine"
+        }
+      },
+      "tdh12k700_temperature": {
+        "name": "Temperature",
+        "state": {
+          "cold_water": "Cold water",
+          "20c": "20 °C",
+          "30c": "30 °C",
+          "40c": "40 °C",
+          "60c": "60 °C",
+          "95c": "95 °C"
+        }
+      },
+      "tndd20_program": {
+        "name": "Drum program",
+        "state": {
+          "standard": "Standard",
+          "fast_wash": "Quick wash",
+          "underwear": "Bras",
+          "baby_clothes": "Baby clothes",
+          "socks": "Socks",
+          "underpants": "Underpants",
+          "single_dehytration": "Spin only",
+          "self_wash_5": "Drum clean",
+          "single_drying": "Dry only",
+          "clean_stains": "Stain removal",
+          "cold_wash": "Cold wash",
+          "small_wash_dry": "Small load wash & dry",
+          "cook_wash": "High-temperature wash",
+          "rinsing_dehydration": "Rinse and spin",
+          "water_ssp": "Deep drum clean",
+          "baby_clothes_dry": "Baby clothes dry",
+          "hot_wind_dry": "Warm clothes"
+        }
+      },
+      "washer_rinse_count": {
+        "name": "Rinse count",
+        "state": {
+          "1_time": "1",
+          "2_times": "2",
+          "3_times": "3",
+          "4_times": "4"
+        }
+      },
+      "db_drying_options": {
+        "name": "Drum dryer"
+      },
+      "washer_detergent_dose": {
+        "name": "Detergent",
+        "state": {
+          "off": "Off",
+          "smart": "Smart",
+          "l1": "Low",
+          "l2": "Medium",
+          "l3": "High"
+        }
+      },
       "smelly_threshold": {
         "name": "Odor Threshold",
         "state": {
@@ -1934,6 +2140,12 @@
       }
     },
     "sensor": {
+      "db_wash_stage_code": {
+        "name": "Drum stage code"
+      },
+      "program_code": {
+        "name": "Raw program code"
+      },
       "current_water_temperature": {
         "name": "Current Water Temperature"
       },
@@ -3633,6 +3845,9 @@
       }
     },
     "switch": {
+      "turbo_dry": {
+        "name": "Turbo dry"
+      },
       "efficient": {
         "name": "Low Power Insulation"
       },
