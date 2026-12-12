@@ -45,12 +45,13 @@ LAMP_CONTROL_STATUS_EXCLUDE = frozenset({
     "temperature_beep",
 })
 
+_TDH12K700_SUBTYPE = "12866"
 _TNDD20_SUBTYPE = "13113"
 
 # These codecs accept both symbolic program names and integer program IDs.
 _NUMERIC_PROGRAM_FIELDS = {
-    (0xDB, "12866"): "program",  # Little Swan TDH12K700
-    (0xD9, _TNDD20_SUBTYPE): "db_program",  # Little Swan TNDD20-08AIDE
+    (0xDB, _TDH12K700_SUBTYPE): "program",
+    (0xD9, _TNDD20_SUBTYPE): "db_program",
 }
 
 
@@ -451,10 +452,18 @@ class MiedaDevice(threading.Thread):
                 self._adjust_t0xd9_db_location_based_on_position(new_status)
 
         nested_status = self._convert_to_nested_structure(new_status)
-        if self._device_type == 0xD9 and str(self._subtype) == _TNDD20_SUBTYPE:
+        subtype = str(self._subtype)
+        if self._device_type == 0xD9 and subtype == _TNDD20_SUBTYPE:
             # The D9 codec adds this when building a local frame. Supply it
             # for cloud Lua as well when the local codec is unavailable.
             nested_status.setdefault("bucket", "db")
+        if (
+            self._device_type == 0xDB
+            and subtype == _TDH12K700_SUBTYPE
+            and "turbo_dry" in updates
+        ):
+            # The K700 codec only writes the turbo setting in its extended frame.
+            nested_status["protocol_v"] = 2
         sent = await self._send_control(nested_status, self._status_for_lua_control(new_status))
         if sent and selected_drum is not None:
             # Keep subsequent writes on the previous drum if selection failed.

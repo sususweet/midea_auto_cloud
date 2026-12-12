@@ -15,7 +15,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 
-from custom_components.midea_auto_cloud import binary_sensor, select, sensor
+from custom_components.midea_auto_cloud import binary_sensor, select, sensor, switch
 from custom_components.midea_auto_cloud import get_device_mapping, load_device_config
 from custom_components.midea_auto_cloud.const import DOMAIN
 from custom_components.midea_auto_cloud.core.cloud import MeijuCloud
@@ -108,6 +108,15 @@ class LittleSwanWasherTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(flags["detergent_lack"].is_on)
         self.assertTrue(flags["softener_lack"].is_on)
         self.assertTrue(flags["filter_box_need_clean"].is_on)
+
+    async def test_k700_turbo_dry_uses_extended_frame(self):
+        device, _ = self.add_device(0xDB, 12866, turbo_dry="off")
+        control = (await self.entities(switch))["turbo_dry"]
+        self.assertFalse(control.is_on)
+        await control.async_turn_on()
+        args = device._lua_runtime.async_build_control.await_args.args
+        self.assertEqual(args[0], {"turbo_dry": "on", "protocol_v": 2})
+        self.assertTrue(control.is_on)
 
     async def test_tndd20_targets_selected_drum_and_preserves_codes(self):
         device, coordinator = self.add_device(
