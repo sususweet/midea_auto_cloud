@@ -13,6 +13,7 @@ except ImportError:
     from homeassistant.util.json import save_json
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers import config_validation as cv
 from homeassistant.core import (
     HomeAssistant,
 )
@@ -69,6 +70,8 @@ PLATFORMS: list[Platform] = [
     Platform.TEXT,
     Platform.LOCK,
 ]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def import_module_async(name: str):
