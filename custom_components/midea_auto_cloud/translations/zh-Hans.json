@@ -5286,6 +5286,11 @@
         "name": "外部湿度传感器"
       }
     },
+    "image": {
+      "cleaning_map": {
+        "name": "清洁地图"
+      }
+    },
     "vacuum": {
       "name": "扫地机器人",
       "state_attributes": {

@@ -64,6 +64,7 @@ PLATFORMS: list[Platform] = [
     Platform.NUMBER,
     Platform.BUTTON,
     Platform.VACUUM,
+    Platform.IMAGE,
     Platform.COVER,
     Platform.TEXT,
     Platform.LOCK,
@@ -329,6 +330,9 @@ def _write_lua_support_file(path: str, content: str) -> None:
 
 async def async_setup(hass: HomeAssistant, config: ConfigType):
     hass.data.setdefault(DOMAIN, {})
+    from .cleaning_map_service import async_register_cleaning_map_services
+
+    await async_register_cleaning_map_services(hass)
     os.makedirs(hass.config.path(STORAGE_PATH), exist_ok=True)
     lua_path = hass.config.path(STORAGE_PATH)
 
