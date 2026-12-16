@@ -3345,6 +3345,9 @@
       },
       "out_mode": {
         "name": "Outdoor Unit Mode"
+      },
+      "t2b_temp": {
+        "name": "Refrigerant Pipe Temperature (T2B)"
       }
     },
     "light": {

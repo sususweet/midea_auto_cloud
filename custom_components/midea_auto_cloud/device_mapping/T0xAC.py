@@ -2026,6 +2026,12 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
                     "state_class": SensorStateClass.MEASUREMENT
                 },
+                "t2b_temp": {
+                    "device_class": SensorDeviceClass.TEMPERATURE,
+                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "suggested_display_precision": 1,
+                },
                 "indoor_humidity": {
                     "device_class": SensorDeviceClass.HUMIDITY,
                     "unit_of_measurement": "%",
