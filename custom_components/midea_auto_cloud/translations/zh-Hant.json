@@ -4944,6 +4944,11 @@
         "name": "外接濕度感測器"
       }
     },
+    "image": {
+      "cleaning_map": {
+        "name": "清潔地圖"
+      }
+    },
     "vacuum": {
       "vacuum": {
         "name": "掃地機器人",

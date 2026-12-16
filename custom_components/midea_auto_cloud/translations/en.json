@@ -4944,6 +4944,11 @@
         "name": "External Humidity Sensor"
       }
     },
+    "image": {
+      "cleaning_map": {
+        "name": "Cleaning map"
+      }
+    },
     "vacuum": {
       "vacuum": {
         "name": "Robotic Vacuum",

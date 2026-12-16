@@ -13,6 +13,7 @@ except ImportError:
     from homeassistant.util.json import save_json
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers import config_validation as cv
 from homeassistant.core import (
     HomeAssistant,
 )
@@ -64,10 +65,13 @@ PLATFORMS: list[Platform] = [
     Platform.NUMBER,
     Platform.BUTTON,
     Platform.VACUUM,
+    Platform.IMAGE,
     Platform.COVER,
     Platform.TEXT,
     Platform.LOCK,
 ]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def import_module_async(name: str):
@@ -329,6 +333,9 @@ def _write_lua_support_file(path: str, content: str) -> None:
 
 async def async_setup(hass: HomeAssistant, config: ConfigType):
     hass.data.setdefault(DOMAIN, {})
+    from .cleaning_map_service import async_register_cleaning_map_services
+
+    await async_register_cleaning_map_services(hass)
     os.makedirs(hass.config.path(STORAGE_PATH), exist_ok=True)
     lua_path = hass.config.path(STORAGE_PATH)
 
