@@ -57,6 +57,13 @@ class Humidifier20200012MappingTest(unittest.TestCase):
         self.assertEqual(target["attribute"], "humidity")
         self.assertEqual(target["condition"], {"eq": ["humidity_mode", "auto"]})
 
+    def test_ambient_light_has_the_seven_app_colors_and_off(self):
+        light = self.entities[self.platform.SELECT]["atmosphere_on_off"]
+        self.assertEqual(
+            list(light["options"]),
+            ["off", "red", "orange", "yellow", "green", "cyan", "blue", "pink"],
+        )
+
     def test_every_select_option_writes_its_own_key(self):
         for key, select in self.entities[self.platform.SELECT].items():
             for option, command in select["options"].items():

@@ -8,6 +8,11 @@ from homeassistant.components.humidifier import HumidifierDeviceClass
 ATMOSPHERE_20200012 = {
     "off": {"atmosphere_on_off": "off"},
     "red": {"atmosphere_on_off": "red"},
+    "orange": {"atmosphere_on_off": "orange"},
+    "yellow": {"atmosphere_on_off": "yellow"},
+    "green": {"atmosphere_on_off": "green"},
+    "cyan": {"atmosphere_on_off": "cyan"},
+    "blue": {"atmosphere_on_off": "blue"},
     "pink": {"atmosphere_on_off": "pink"},
 }
 

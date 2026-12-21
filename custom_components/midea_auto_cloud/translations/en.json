@@ -1938,6 +1938,11 @@
         "state": {
           "off": "Off",
           "red": "Red",
+          "orange": "Orange",
+          "yellow": "Yellow",
+          "green": "Green",
+          "cyan": "Cyan",
+          "blue": "Blue",
           "pink": "Pink"
         }
       },
