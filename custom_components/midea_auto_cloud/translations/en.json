@@ -1940,6 +1940,15 @@
           "red": "Red",
           "pink": "Pink"
         }
+      },
+      "mist_level": {
+        "name": "Mist Level",
+        "state": {
+          "lowest": "Level 1",
+          "low": "Level 2",
+          "middle": "Level 3",
+          "high": "Level 4"
+        }
       }
     },
     "sensor": {
@@ -3591,6 +3600,9 @@
       },
       "on_timer": {
         "name": "On Timer"
+      },
+      "target_humidity": {
+        "name": "Target Humidity"
       }
     },
     "fan": {

@@ -2215,6 +2215,15 @@
           "red": "红色",
           "pink": "粉色"
         }
+      },
+      "mist_level": {
+        "name": "雾量",
+        "state": {
+          "lowest": "1 档",
+          "low": "2 档",
+          "middle": "3 档",
+          "high": "4 档"
+        }
       }
     },
     "sensor": {
@@ -3933,6 +3942,9 @@
       },
       "on_timer": {
         "name": "定时开机"
+      },
+      "target_humidity": {
+        "name": "目标湿度"
       }
     },
     "fan": {

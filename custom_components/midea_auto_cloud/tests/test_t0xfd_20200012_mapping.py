@@ -48,6 +48,15 @@ class Humidifier20200012MappingTest(unittest.TestCase):
         self.assertEqual(list(level["options"]), ["lowest", "low", "middle", "high"])
         self.assertEqual(level["command"], {"humidity_mode": "manual"})
 
+    def test_each_mode_has_its_own_control(self):
+        selects = self.entities[self.platform.SELECT]
+        self.assertEqual(list(selects["humidity_mode"]["options"]), ["manual", "auto", "sleep"])
+        self.assertNotIn("condition", selects["humidity_mode"])
+        self.assertEqual(selects["wind_speed"]["condition"], {"eq": ["humidity_mode", "manual"]})
+        target = self.entities[self.platform.NUMBER]["target_humidity"]
+        self.assertEqual(target["attribute"], "humidity")
+        self.assertEqual(target["condition"], {"eq": ["humidity_mode", "auto"]})
+
     def test_every_select_option_writes_its_own_key(self):
         for key, select in self.entities[self.platform.SELECT].items():
             for option, command in select["options"].items():

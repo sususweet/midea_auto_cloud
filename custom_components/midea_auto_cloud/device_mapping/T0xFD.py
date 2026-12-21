@@ -345,8 +345,18 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.SELECT: {
-                # Mist level 1-4 of manual mode; choosing one switches to manual like the app.
+                # The app's three modes; each mode's own control is available only in that mode.
+                "humidity_mode": {
+                    "options": {
+                        "manual": {"humidity_mode": "manual"},
+                        "auto": {"humidity_mode": "auto"},
+                        "sleep": {"humidity_mode": "sleep"}
+                    }
+                },
+                # Manual mode: mist level 1-4.
                 "wind_speed": {
+                    "translation_key": "mist_level",
+                    "condition": {"eq": ["humidity_mode", "manual"]},
                     "options": {
                         "lowest": {"wind_speed": "lowest"},
                         "low": {"wind_speed": "low"},
@@ -367,6 +377,16 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.NUMBER: {
+                # Auto mode: the humidity it keeps.
+                "target_humidity": {
+                    "attribute": "humidity",
+                    "condition": {"eq": ["humidity_mode", "auto"]},
+                    "min": 30,
+                    "max": 80,
+                    "step": 1,
+                    "mode": "slider",
+                    "unit_of_measurement": PERCENTAGE
+                },
                 # Minutes until the humidifier turns off / on; 0 cancels the timer.
                 "off_timer": {
                     "attribute": "time_off",
