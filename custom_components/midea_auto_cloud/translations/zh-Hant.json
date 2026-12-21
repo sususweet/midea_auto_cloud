@@ -1508,7 +1508,8 @@
           "comfortable": "舒適",
           "turbo": "渦輪",
           "comfort": "舒適",
-          "strong": "強力"
+          "strong": "強力",
+          "lowest": "最低"
         }
       },
       "work_mode": {
@@ -1930,6 +1931,14 @@
         "state": {
           "big": "大冰",
           "small": "小冰"
+        }
+      },
+      "atmosphere_on_off": {
+        "name": "氛圍燈",
+        "state": {
+          "off": "關閉",
+          "red": "紅色",
+          "pink": "粉色"
         }
       }
     },
@@ -3576,6 +3585,12 @@
       },
       "appointment_delay": {
         "name": "預約延遲"
+      },
+      "off_timer": {
+        "name": "定時關機"
+      },
+      "on_timer": {
+        "name": "定時開機"
       }
     },
     "fan": {

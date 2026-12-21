@@ -1,0 +1,74 @@
+"""T0xFD sn8 20200012 humidifier mapping matches what the device reports (no HA install required)."""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+MAPPING = (
+    Path(__file__).resolve().parents[1] / "device_mapping" / "T0xFD.py"
+)
+
+
+def _load():
+    stubs = {
+        name: mock.MagicMock()
+        for name in (
+            "homeassistant",
+            "homeassistant.const",
+            "homeassistant.components",
+            "homeassistant.components.humidifier",
+            "homeassistant.components.sensor",
+            "homeassistant.components.binary_sensor",
+            "homeassistant.components.switch",
+        )
+    }
+    with mock.patch.dict(sys.modules, stubs):
+        spec = importlib.util.spec_from_file_location("t0xfd_mapping_under_test", MAPPING)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.DEVICE_MAPPING["20200012"]["entities"], stubs["homeassistant.const"].Platform
+
+
+class Humidifier20200012MappingTest(unittest.TestCase):
+    def setUp(self):
+        self.entities, self.platform = _load()
+
+    def test_modes_are_the_app_modes(self):
+        humidifier = self.entities[self.platform.HUMIDIFIER]["humidifier"]
+        self.assertEqual(list(humidifier["modes"]), ["manual", "auto", "sleep"])
+        for mode, command in humidifier["modes"].items():
+            self.assertEqual(command, {"humidity_mode": mode})
+
+    def test_mist_levels_switch_to_manual(self):
+        level = self.entities[self.platform.SELECT]["wind_speed"]
+        self.assertEqual(list(level["options"]), ["lowest", "low", "middle", "high"])
+        self.assertEqual(level["command"], {"humidity_mode": "manual"})
+
+    def test_every_select_option_writes_its_own_key(self):
+        for key, select in self.entities[self.platform.SELECT].items():
+            for option, command in select["options"].items():
+                self.assertEqual(command, {key: option}, f"{key}.{option}")
+
+    def test_timers_turn_off_at_zero(self):
+        numbers = self.entities[self.platform.NUMBER]
+        for key, switch, minutes in (("off_timer", "power_off_timer", "time_off"),
+                                     ("on_timer", "power_on_timer", "time_on")):
+            timer = numbers[key]
+            self.assertEqual(timer["attribute"], minutes)
+            self.assertEqual(timer["command"], {switch: "on", minutes: "{value}"})
+            self.assertEqual(timer["command_if_zero"], {switch: "off"})
+            self.assertEqual(timer["zero_values"], [1920])
+
+    def test_no_entities_for_fields_the_device_does_not_report(self):
+        self.assertNotIn(self.platform.BINARY_SENSOR, self.entities)
+        switches = self.entities[self.platform.SWITCH]
+        for key in ("airDry_on_off", "netIons_on_off", "disinfect_on_off"):
+            self.assertNotIn(key, switches)
+
+
+if __name__ == "__main__":
+    unittest.main()

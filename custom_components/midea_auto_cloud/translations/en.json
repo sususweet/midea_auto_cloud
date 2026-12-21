@@ -1508,7 +1508,8 @@
           "comfortable": "Comfortable",
           "turbo": "Turbo",
           "comfort": "Comfort",
-          "strong": "Strong"
+          "strong": "Strong",
+          "lowest": "lowest"
         }
       },
       "work_mode": {
@@ -1930,6 +1931,14 @@
         "state": {
           "big": "Large Ice",
           "small": "Small Ice"
+        }
+      },
+      "atmosphere_on_off": {
+        "name": "Ambient Light",
+        "state": {
+          "off": "Off",
+          "red": "Red",
+          "pink": "Pink"
         }
       }
     },
@@ -3576,6 +3585,12 @@
       },
       "appointment_delay": {
         "name": "Appointment Delay"
+      },
+      "off_timer": {
+        "name": "Off Timer"
+      },
+      "on_timer": {
+        "name": "On Timer"
       }
     },
     "fan": {

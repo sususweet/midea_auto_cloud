@@ -1701,7 +1701,8 @@
           "comfortable": "舒适",
           "turbo": "强劲",
           "comfort": "舒适",
-          "strong": "强劲"
+          "strong": "强劲",
+          "lowest": "最低"
         }
       },
       "work_mode": {
@@ -2205,6 +2206,14 @@
         "state": {
           "big": "大冰",
           "small": "小冰"
+        }
+      },
+      "atmosphere_on_off": {
+        "name": "氛围灯",
+        "state": {
+          "off": "关闭",
+          "red": "红色",
+          "pink": "粉色"
         }
       }
     },
@@ -3918,6 +3927,12 @@
       },
       "appointment_delay": {
         "name": "预约延时"
+      },
+      "off_timer": {
+        "name": "定时关机"
+      },
+      "on_timer": {
+        "name": "定时开机"
       }
     },
     "fan": {
