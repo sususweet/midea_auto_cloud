@@ -2209,6 +2209,9 @@
       }
     },
     "sensor": {
+      "filter_score": {
+        "name": "空调滤网洁净度积分"
+      },
       "indoor_humidity": {
         "name": "室内湿度"
       },

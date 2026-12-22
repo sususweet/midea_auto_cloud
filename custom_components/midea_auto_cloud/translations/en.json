@@ -1934,6 +1934,9 @@
       }
     },
     "sensor": {
+      "filter_score": {
+        "name": "Filter cleanliness score"
+      },
       "current_water_temperature": {
         "name": "Current Water Temperature"
       },
