@@ -943,9 +943,9 @@
           "on": "摆动",
           "off": "关闭",
           "top": "上",
-          "upper": "斜上",
+          "upper": "偏上",
           "middle": "中",
-          "lower": "斜下",
+          "lower": "偏下",
           "bottom": "下"
         }
       },

@@ -1681,10 +1681,9 @@ DEVICE_MAPPING = {
         "rationale": ["off", "on"],
         "queries": [{}, {"query_type": "run_status"}],
         "centralized": ["power", "temperature", "small_temperature", "mode", "eco", "comfort_power_save",
-                        "strong_wind", "wind_swing_lr", "wind_swing_ud", "wind_speed",
+                        "strong_wind", "wind_speed",
                         "ptc", "ptc_default_rule", "cool_power_saving", "dry", "screen_display", "natural_wind",
-                        "inner_purifier", "purifier", "self_clean", "wind_swing_lr_left", "wind_swing_lr_right",
-                        "wind_swing_ud_left", "wind_swing_ud_right", "light_sensitive", "buzzer_all", "buzzer_off_status", "prevent_super_cool", "prevent_straight_wind"],
+                        "inner_purifier", "purifier", "self_clean", "light_sensitive", "buzzer_all", "buzzer_off_status", "prevent_super_cool", "prevent_straight_wind"],
         "entities": {
             Platform.CLIMATE: {
                 "thermostat": {
@@ -1710,10 +1709,16 @@ DEVICE_MAPPING = {
                         "nature": {"natural_wind": "on"}
                     },
                     "swing_modes": {
-                        "off": {"wind_swing_lr": "off", "wind_swing_lr_right": "off", "wind_swing_lr_left": "off", "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off", "left_lr_wind_angle": 50, "left_ud_wind_angle": 50, "wind_swing_lr_angle": 50, "wind_swing_ud_angle": 50},
-                        "both": {"wind_swing_lr": "on", "wind_swing_lr_right": "on", "wind_swing_lr_left": "on", "wind_swing_ud": "on", "wind_swing_ud_left": "on", "wind_swing_ud_right": "on", "left_lr_wind_angle": 0, "left_ud_wind_angle": 0, "wind_swing_lr_angle": 0, "wind_swing_ud_angle": 0},
-                        "horizontal": {"wind_swing_lr": "on", "wind_swing_lr_right": "on", "wind_swing_lr_left": "on", "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off", "left_lr_wind_angle": 0, "left_ud_wind_angle": 50, "wind_swing_lr_angle": 0, "wind_swing_ud_angle": 50},
-                        "vertical": {"wind_swing_lr": "off", "wind_swing_lr_right": "off", "wind_swing_lr_left": "off", "wind_swing_ud": "on", "wind_swing_ud_left": "on", "wind_swing_ud_right": "on", "left_lr_wind_angle": 50, "left_ud_wind_angle": 0, "wind_swing_lr_angle": 50, "wind_swing_ud_angle": 0},
+                        "off": {"wind_swing_ud": "off", "wind_swing_lr": "off", "wind_swing_lr_under": "off", "wind_swing_param": 1, "buzzer": "on"},
+                        "both": {"wind_swing_ud": "on", "wind_swing_lr": "on", "wind_swing_lr_under": "on", "wind_swing_param": 1, "buzzer": "on"},
+                        "horizontal": {"wind_swing_ud": "off", "wind_swing_lr": "on", "wind_swing_lr_under": "on", "wind_swing_param": 1, "buzzer": "on"},
+                        "vertical": {"wind_swing_ud": "on", "wind_swing_lr": "off", "wind_swing_lr_under": "off", "wind_swing_param": 1, "buzzer": "on"},
+                    },
+                    "swing_state_modes": {
+                        "off": {"wind_swing_ud": "off", "wind_swing_lr": "off"},
+                        "both": {"wind_swing_ud": "on", "wind_swing_lr": "on"},
+                        "horizontal": {"wind_swing_ud": "off", "wind_swing_lr": "on"},
+                        "vertical": {"wind_swing_ud": "on", "wind_swing_lr": "off"},
                     },
                     "fan_modes": {
                         "silent": {"wind_speed": 20},
@@ -1775,23 +1780,45 @@ DEVICE_MAPPING = {
                     }
                 },
                 "wind_swing_ud_angle": {
+                    "command": {"buzzer": "on"},
                     "options": {
-                        "off": {"wind_swing_ud_angle": 0, "left_ud_wind_angle": 0},
-                        "top": {"wind_swing_ud_angle": 1, "left_ud_wind_angle": 1},
-                        "upper": {"wind_swing_ud_angle": 25, "left_ud_wind_angle": 25},
-                        "middle": {"wind_swing_ud_angle": 50, "left_ud_wind_angle": 50},
-                        "lower": {"wind_swing_ud_angle": 75, "left_ud_wind_angle": 75},
-                        "bottom": {"wind_swing_ud_angle": 100, "left_ud_wind_angle": 100}
+                        "off": {"wind_swing_ud": "off", "wind_swing_param": 1},
+                        "on": {"wind_swing_ud": "on", "wind_swing_param": 1},
+                        "top": {"wind_swing_ud_angle": 1},
+                        "upper": {"wind_swing_ud_angle": 25},
+                        "middle": {"wind_swing_ud_angle": 50},
+                        "lower": {"wind_swing_ud_angle": 75},
+                        "bottom": {"wind_swing_ud_angle": 100}
+                    },
+                    "state_options": {
+                        "off": {"wind_swing_ud_angle": 0},
+                        "on": {"wind_swing_ud": "on"},
+                        "top": {"wind_swing_ud_angle": 1},
+                        "upper": {"wind_swing_ud_angle": 25},
+                        "middle": {"wind_swing_ud_angle": 50},
+                        "lower": {"wind_swing_ud_angle": 75},
+                        "bottom": {"wind_swing_ud_angle": 100}
                     }
                 },
                 "wind_swing_lr_angle": {
+                    "command": {"buzzer": "on"},
                     "options": {
-                        "off": {"wind_swing_lr_angle": 0, "left_lr_wind_angle": 0},
-                        "leftmost": {"wind_swing_lr_angle": 1, "left_lr_wind_angle": 1},
-                        "left": {"wind_swing_lr_angle": 25, "left_lr_wind_angle": 25},
-                        "middle": {"wind_swing_lr_angle": 50, "left_lr_wind_angle": 50},
-                        "right": {"wind_swing_lr_angle": 75, "left_lr_wind_angle": 75},
-                        "rightmost": {"wind_swing_lr_angle": 100, "left_lr_wind_angle": 100}
+                        "off": {"wind_swing_lr": "off", "wind_swing_lr_under": "off", "wind_swing_param": 1},
+                        "on": {"wind_swing_lr": "on", "wind_swing_lr_under": "on", "wind_swing_param": 1},
+                        "leftmost": {"wind_swing_lr_angle": 1},
+                        "left": {"wind_swing_lr_angle": 25},
+                        "middle": {"wind_swing_lr_angle": 50},
+                        "right": {"wind_swing_lr_angle": 75},
+                        "rightmost": {"wind_swing_lr_angle": 100}
+                    },
+                    "state_options": {
+                        "off": {"wind_swing_lr_angle": 0},
+                        "on": {"wind_swing_lr": "on"},
+                        "leftmost": {"wind_swing_lr_angle": 1},
+                        "left": {"wind_swing_lr_angle": 25},
+                        "middle": {"wind_swing_lr_angle": 50},
+                        "right": {"wind_swing_lr_angle": 75},
+                        "rightmost": {"wind_swing_lr_angle": 100},
                     }
                 },
             },
@@ -1807,11 +1834,7 @@ DEVICE_MAPPING = {
     ("22251749"): {
         "rationale": ["off", "on"],
         "queries": [{}, {"query_type": "run_status"}],
-        "centralized": ["power", "temperature", "small_temperature", "mode", "eco", "comfort_power_save",
-                        "strong_wind", "wind_swing_lr", "wind_swing_ud", "wind_speed",
-                        "ptc", "ptc_default_rule", "cool_power_saving", "dry", "screen_display", "natural_wind",
-                        "inner_purifier", "purifier", "self_clean", "wind_swing_lr_left", "wind_swing_lr_right",
-                        "wind_swing_ud_left", "wind_swing_ud_right", "light_sensitive", "buzzer_all", "buzzer_off_status", "prevent_super_cool", "prevent_straight_wind"],
+        "centralized": [],
         "entities": {
             Platform.CLIMATE: {
                 "thermostat": {
@@ -1837,10 +1860,16 @@ DEVICE_MAPPING = {
                         "nature": {"natural_wind": "on"}
                     },
                     "swing_modes": {
-                        "off": {"wind_swing_ud_angle": 0, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off", "wind_swing_lr_angle": 0, "wind_swing_lr": "off", "wind_swing_lr_left": "off", "wind_swing_lr_right": "off", "wind_swing_lr_under": "off"},
-                        "both": {"wind_swing_ud_angle": 0, "wind_swing_ud": "on", "wind_swing_ud_left": "on", "wind_swing_ud_right": "on", "wind_swing_lr_angle": 0, "wind_swing_lr": "on", "wind_swing_lr_left": "on", "wind_swing_lr_right": "on", "wind_swing_lr_under": "on"},
-                        "horizontal": {"wind_swing_ud_angle": 0, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off", "wind_swing_lr_angle": 0, "wind_swing_lr": "on", "wind_swing_lr_left": "on", "wind_swing_lr_right": "on", "wind_swing_lr_under": "on"},
-                        "vertical": {"wind_swing_ud_angle": 0, "wind_swing_ud": "on", "wind_swing_ud_left": "on", "wind_swing_ud_right": "on", "wind_swing_lr_angle": 0, "wind_swing_lr": "off", "wind_swing_lr_left": "off", "wind_swing_lr_right": "off", "wind_swing_lr_under": "off"},
+                        "off": {"wind_swing_ud": "off", "wind_swing_lr": "off", "wind_swing_lr_under": "off", "wind_swing_param": 1, "buzzer": "on"},
+                        "both": {"wind_swing_ud": "on", "wind_swing_lr": "on", "wind_swing_lr_under": "on", "wind_swing_param": 1, "buzzer": "on"},
+                        "horizontal": {"wind_swing_ud": "off", "wind_swing_lr": "on", "wind_swing_lr_under": "on", "wind_swing_param": 1, "buzzer": "on"},
+                        "vertical": {"wind_swing_ud": "on", "wind_swing_lr": "off", "wind_swing_lr_under": "off", "wind_swing_param": 1, "buzzer": "on"},
+                    },
+                    "swing_state_modes": {
+                        "off": {"wind_swing_ud": "off", "wind_swing_lr": "off"},
+                        "both": {"wind_swing_ud": "on", "wind_swing_lr": "on"},
+                        "horizontal": {"wind_swing_ud": "off", "wind_swing_lr": "on"},
+                        "vertical": {"wind_swing_ud": "on", "wind_swing_lr": "off"},
                     },
                     "fan_modes": {
                         "silent": {"wind_speed": 20},
@@ -1894,25 +1923,45 @@ DEVICE_MAPPING = {
                     }
                 },
                 "wind_swing_ud_angle": {
+                    "command": {"buzzer": "on"},
                     "options": {
-                        "off": {"wind_swing_ud_angle": 0, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off"},
-                        "on": {"wind_swing_ud_angle": 0, "wind_swing_ud": "on", "wind_swing_ud_left": "on", "wind_swing_ud_right": "on"},
-                        "top": {"wind_swing_ud_angle": 1, "left_ud_wind_angle": 1, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off"},
-                        "upper": {"wind_swing_ud_angle": 25, "left_ud_wind_angle": 25, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off"},
-                        "middle": {"wind_swing_ud_angle": 50, "left_ud_wind_angle": 50, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off"},
-                        "lower": {"wind_swing_ud_angle": 75, "left_ud_wind_angle": 75, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off"},
-                        "bottom": {"wind_swing_ud_angle": 100, "left_ud_wind_angle": 100, "wind_swing_ud": "off", "wind_swing_ud_left": "off", "wind_swing_ud_right": "off"}
+                        "off": {"wind_swing_ud": "off", "wind_swing_param": 1},
+                        "on": {"wind_swing_ud": "on", "wind_swing_param": 1},
+                        "top": {"wind_swing_ud_angle": 1},
+                        "upper": {"wind_swing_ud_angle": 25},
+                        "middle": {"wind_swing_ud_angle": 50},
+                        "lower": {"wind_swing_ud_angle": 75},
+                        "bottom": {"wind_swing_ud_angle": 100}
+                    },
+                    "state_options": {
+                        "off": {"wind_swing_ud_angle": 0},
+                        "on": {"wind_swing_ud": "on"},
+                        "top": {"wind_swing_ud_angle": 1},
+                        "upper": {"wind_swing_ud_angle": 25},
+                        "middle": {"wind_swing_ud_angle": 50},
+                        "lower": {"wind_swing_ud_angle": 75},
+                        "bottom": {"wind_swing_ud_angle": 100},
                     }
                 },
                 "wind_swing_lr_angle": {
+                    "command": {"buzzer": "on"},
                     "options": {
-                        "off": {"wind_swing_lr_angle": 0, "wind_swing_lr": "off", "wind_swing_lr_left": "off", "wind_swing_lr_right": "off", "wind_swing_lr_under": "off"},
-                        "on": {"wind_swing_lr_angle": 0, "wind_swing_lr": "on", "wind_swing_lr_left": "on", "wind_swing_lr_right": "on", "wind_swing_lr_under": "on"},
-                        "leftmost": {"wind_swing_lr_angle": 1, "left_lr_wind_angle": 1, "wind_swing_lr": "off"},
-                        "left": {"wind_swing_lr_angle": 25, "left_lr_wind_angle": 25, "wind_swing_lr": "off"},
-                        "middle": {"wind_swing_lr_angle": 50, "left_lr_wind_angle": 50, "wind_swing_lr": "off"},
-                        "right": {"wind_swing_lr_angle": 75, "left_lr_wind_angle": 75, "wind_swing_lr": "off"},
-                        "rightmost": {"wind_swing_lr_angle": 100, "left_lr_wind_angle": 100, "wind_swing_lr": "off"}
+                        "off": {"wind_swing_lr": "off", "wind_swing_lr_under": "off", "wind_swing_param": 1},
+                        "on": {"wind_swing_lr": "on", "wind_swing_lr_under": "on", "wind_swing_param": 1},
+                        "leftmost": {"wind_swing_lr_angle": 1},
+                        "left": {"wind_swing_lr_angle": 25},
+                        "middle": {"wind_swing_lr_angle": 50},
+                        "right": {"wind_swing_lr_angle": 75},
+                        "rightmost": {"wind_swing_lr_angle": 100}
+                    },
+                    "state_options": {
+                        "off": {"wind_swing_lr_angle": 0},
+                        "on": {"wind_swing_lr": "on"},
+                        "leftmost": {"wind_swing_lr_angle": 1},
+                        "left": {"wind_swing_lr_angle": 25},
+                        "middle": {"wind_swing_lr_angle": 50},
+                        "right": {"wind_swing_lr_angle": 75},
+                        "rightmost": {"wind_swing_lr_angle": 100},
                     }
                 },
             },
@@ -2663,4 +2712,3 @@ DEVICE_MAPPING = {
 _breezeless_subtype_8 = deepcopy(DEVICE_MAPPING["default"])
 _breezeless_subtype_8["entities"][Platform.SWITCH]["screen_display"] = _SCREEN_DISPLAY_SWITCH
 DEVICE_MAPPING[("subtype", 8)] = _breezeless_subtype_8
-
