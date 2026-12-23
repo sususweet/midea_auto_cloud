@@ -3,12 +3,10 @@
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import PERCENTAGE, Platform, UnitOfTemperature
 
-MODEL_SN8 = "402M0001"
-MEIJU_APP_ID = "900"
 
 DEVICE_MAPPING = {
-    MODEL_SN8: {
-        "cloud_app_id": MEIJU_APP_ID,
+    "402M0001": {
+        "cloud_app_id": "900",
         "queries": [],
         "entities": {
             Platform.SENSOR: {
