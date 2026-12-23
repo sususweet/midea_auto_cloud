@@ -17,6 +17,49 @@ _SCREEN_DISPLAY_SWITCH = {
 }
 
 
+def _colmo_self_clean(attributes, turn_on):
+    """Meiju sends a complete settings update on units without single control."""
+    if attributes["single_control"] == 1:
+        return {}
+    if attributes["single_control"] != 0:
+        raise ValueError("Unexpected COLMO single_control value")
+
+    command = {
+        "airoptimization": "off",
+        "total_time_switch": 0,
+        "sn8_string": attributes["sn8_string"],
+    }
+    if not turn_on:
+        return command
+
+    # Starting a cycle cancels timers and conflicting airflow and sleep settings.
+    return {
+        **command,
+        "power": "off",
+        "wind_speed": 102,
+        "auto_humi": "off",
+        "wind_straight": "off",
+        "wind_swing_lr": "off",
+        "wind_swing_ud": "off",
+        "wind_avoid": "off",
+        "no_wind_sense": "off",
+        "energy_save": "off",
+        "nobody_energy_save": "off",
+        "cool_hot_sense": "off",
+        "comfort_sleep": "off",
+        "strong_wind": "off",
+        "power_on_timer": "off",
+        "power_on_time_value": 0,
+        "power_off_timer": "off",
+        "power_off_time_value": 0,
+        "up_down_wind_direction": 0,
+        "left_right_wind_direction": 0,
+        "prevent_super_cool": 0,
+        "eco": 0,
+        "double_engine_heat": 0,
+    }
+    
+    
 def _colmo_dry(attributes, turn_on):
     """Dry the indoor coil after shutdown in supported operating modes."""
     if turn_on and (
@@ -2088,6 +2131,10 @@ DEVICE_MAPPING = {
             Platform.SWITCH: {
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "self_clean": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "command": _colmo_self_clean
                 },
                 "dry": {
                     "device_class": SwitchDeviceClass.SWITCH,
