@@ -1701,7 +1701,8 @@
           "comfortable": "舒适",
           "turbo": "强劲",
           "comfort": "舒适",
-          "strong": "强劲"
+          "strong": "强劲",
+          "lowest": "最低"
         }
       },
       "work_mode": {
@@ -2205,6 +2206,35 @@
         "state": {
           "big": "大冰",
           "small": "小冰"
+        }
+      },
+      "atmosphere_on_off": {
+        "name": "氛围灯",
+        "state": {
+          "off": "关闭",
+          "red": "红色",
+          "orange": "橙色",
+          "yellow": "黄色",
+          "green": "绿色",
+          "cyan": "青色",
+          "blue": "蓝色",
+          "pink": "粉色"
+        }
+      },
+      "display_on_off": {
+        "name": "屏幕显示",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "mist_level": {
+        "name": "雾量",
+        "state": {
+          "lowest": "1 档",
+          "low": "2 档",
+          "middle": "3 档",
+          "high": "4 档"
         }
       }
     },
@@ -3924,6 +3954,15 @@
       },
       "appointment_delay": {
         "name": "预约延时"
+      },
+      "off_timer": {
+        "name": "定时关机"
+      },
+      "on_timer": {
+        "name": "定时开机"
+      },
+      "target_humidity": {
+        "name": "目标湿度"
       }
     },
     "fan": {
@@ -4025,6 +4064,9 @@
       },
       "auto_release_switch": {
         "name": "自动释放开关"
+      },
+      "fog_cold_warm_on_off": {
+        "name": "暖雾"
       },
       "power_on_timer": {
         "name": "定时开机"

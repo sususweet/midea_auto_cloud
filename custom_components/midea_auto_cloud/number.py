@@ -84,7 +84,8 @@ class MideaNumberEntity(MideaEntity, NumberEntity, RestoreEntity):
             return None
             
         # 确保返回的是数值类型
-        if value == "ff":
+        # zero_values: raw values that mean "not set" (e.g. 1920 minutes for a timer that is off)
+        if value == "ff" or value in self._config.get("zero_values", []):
             value = 0
         try:
             return float(value)

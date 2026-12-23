@@ -1701,7 +1701,8 @@
           "comfortable": "舒適",
           "turbo": "渦輪",
           "comfort": "舒適",
-          "strong": "強力"
+          "strong": "強力",
+          "lowest": "最低"
         }
       },
       "work_mode": {
@@ -2175,6 +2176,35 @@
         "state": {
           "big": "大冰",
           "small": "小冰"
+        }
+      },
+      "atmosphere_on_off": {
+        "name": "氛圍燈",
+        "state": {
+          "off": "關閉",
+          "red": "紅色",
+          "orange": "橙色",
+          "yellow": "黃色",
+          "green": "綠色",
+          "cyan": "青色",
+          "blue": "藍色",
+          "pink": "粉色"
+        }
+      },
+      "display_on_off": {
+        "name": "螢幕顯示",
+        "state": {
+          "on": "開",
+          "off": "關"
+        }
+      },
+      "mist_level": {
+        "name": "霧量",
+        "state": {
+          "lowest": "1 檔",
+          "low": "2 檔",
+          "middle": "3 檔",
+          "high": "4 檔"
         }
       },
       "fan_level": {
@@ -3921,6 +3951,15 @@
       },
       "appointment_delay": {
         "name": "預約延遲"
+      },
+      "off_timer": {
+        "name": "定時關機"
+      },
+      "on_timer": {
+        "name": "定時開機"
+      },
+      "target_humidity": {
+        "name": "目標濕度"
       }
     },
     "fan": {
@@ -4022,6 +4061,9 @@
       },
       "auto_release_switch": {
         "name": "自動釋放開關"
+      },
+      "fog_cold_warm_on_off": {
+        "name": "暖霧"
       },
       "power_on_timer": {
         "name": "定時開機"
