@@ -943,9 +943,9 @@
           "on": "摆动",
           "off": "关闭",
           "top": "上",
-          "upper": "斜上",
+          "upper": "偏上",
           "middle": "中",
-          "lower": "斜下",
+          "lower": "偏下",
           "bottom": "下"
         }
       },
@@ -1701,7 +1701,8 @@
           "comfortable": "舒适",
           "turbo": "强劲",
           "comfort": "舒适",
-          "strong": "强劲"
+          "strong": "强劲",
+          "lowest": "最低"
         }
       },
       "work_mode": {
@@ -2206,9 +2207,41 @@
           "big": "大冰",
           "small": "小冰"
         }
+      },
+      "atmosphere_on_off": {
+        "name": "氛围灯",
+        "state": {
+          "off": "关闭",
+          "red": "红色",
+          "orange": "橙色",
+          "yellow": "黄色",
+          "green": "绿色",
+          "cyan": "青色",
+          "blue": "蓝色",
+          "pink": "粉色"
+        }
+      },
+      "display_on_off": {
+        "name": "屏幕显示",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
+      "mist_level": {
+        "name": "雾量",
+        "state": {
+          "lowest": "1 档",
+          "low": "2 档",
+          "middle": "3 档",
+          "high": "4 档"
+        }
       }
     },
     "sensor": {
+      "filter_score": {
+        "name": "空调滤网洁净度积分"
+      },
       "indoor_humidity": {
         "name": "室内湿度"
       },
@@ -3856,6 +3889,9 @@
       "wash_strength": {
         "name": "水流强度"
       },
+      "pmv": {
+        "name": "PMV"
+      },
       "custom_temperature_1": {
         "name": "自定义温度1"
       },
@@ -3918,6 +3954,15 @@
       },
       "appointment_delay": {
         "name": "预约延时"
+      },
+      "off_timer": {
+        "name": "定时关机"
+      },
+      "on_timer": {
+        "name": "定时开机"
+      },
+      "target_humidity": {
+        "name": "目标湿度"
       }
     },
     "fan": {
@@ -3975,6 +4020,15 @@
       }
     },
     "switch": {
+      "relay_1": {
+        "name": "按键 1"
+      },
+      "relay_2": {
+        "name": "按键 2"
+      },
+      "relay_3": {
+        "name": "按键 3"
+      },
       "efficient": {
         "name": "低耗保温"
       },
@@ -4010,6 +4064,9 @@
       },
       "auto_release_switch": {
         "name": "自动释放开关"
+      },
+      "fog_cold_warm_on_off": {
+        "name": "暖雾"
       },
       "power_on_timer": {
         "name": "定时开机"
@@ -5287,14 +5344,16 @@
       }
     },
     "vacuum": {
-      "name": "扫地机器人",
-      "state_attributes": {
-        "fan_speed": {
-          "state": {
-            "soft": "轻柔",
-            "normal": "标准",
-            "high": "强力",
-            "super": "超强"
+      "vacuum": {
+        "name": "扫地机器人",
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "soft": "轻柔",
+              "normal": "标准",
+              "high": "强力",
+              "super": "超强"
+            }
           }
         }
       }
