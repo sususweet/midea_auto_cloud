@@ -1946,6 +1946,13 @@
           "pink": "Pink"
         }
       },
+      "display_on_off": {
+        "name": "Display",
+        "state": {
+          "on": "On",
+          "off": "Off"
+        }
+      },
       "mist_level": {
         "name": "Mist Level",
         "state": {
@@ -3700,6 +3707,9 @@
       },
       "auto_release_switch": {
         "name": "Auto Release Switch"
+      },
+      "fog_cold_warm_on_off": {
+        "name": "Warm Mist"
       },
       "power_on_timer": {
         "name": "Power On Timer"

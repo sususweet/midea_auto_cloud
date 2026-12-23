@@ -2221,6 +2221,13 @@
           "pink": "粉色"
         }
       },
+      "display_on_off": {
+        "name": "屏幕显示",
+        "state": {
+          "on": "开",
+          "off": "关"
+        }
+      },
       "mist_level": {
         "name": "雾量",
         "state": {
@@ -4042,6 +4049,9 @@
       },
       "auto_release_switch": {
         "name": "自动释放开关"
+      },
+      "fog_cold_warm_on_off": {
+        "name": "暖雾"
       },
       "power_on_timer": {
         "name": "定时开机"

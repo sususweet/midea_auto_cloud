@@ -66,6 +66,8 @@ class Humidifier20200012MappingTest(unittest.TestCase):
 
     def test_every_select_option_writes_its_own_key(self):
         for key, select in self.entities[self.platform.SELECT].items():
+            if key == "display_on_off":  # reversed, see test_display_is_reversed
+                continue
             for option, command in select["options"].items():
                 self.assertEqual(command, {key: option}, f"{key}.{option}")
 
@@ -78,6 +80,21 @@ class Humidifier20200012MappingTest(unittest.TestCase):
             self.assertEqual(timer["command"], {switch: "on", minutes: "{value}"})
             self.assertEqual(timer["command_if_zero"], {switch: "off"})
             self.assertEqual(timer["zero_values"], [1920])
+
+    def test_warm_mist_speaks_cold_and_warm(self):
+        warm = self.entities[self.platform.SWITCH]["fog_cold_warm_on_off"]
+        self.assertEqual(warm["rationale"], ["cold", "warm"])
+
+    def test_display_is_reversed(self):
+        # The device says "off" while the panel is lit, and must be sent "off" to light it.
+        display = self.entities[self.platform.SELECT]["display_on_off"]
+        self.assertEqual(
+            display["options"],
+            {"on": {"display_on_off": "off"}, "off": {"display_on_off": "on"}},
+        )
+
+    def test_sound_has_a_switch(self):
+        self.assertIn("buzzer", self.entities[self.platform.SWITCH])
 
     def test_no_entities_for_fields_the_device_does_not_report(self):
         self.assertNotIn(self.platform.BINARY_SENSOR, self.entities)

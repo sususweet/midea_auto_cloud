@@ -307,8 +307,9 @@ DEVICE_MAPPING = {
             }
         }
     },
-    # Humidifier sn8 20200012 (subtype 0). Values verified by changing each setting in the
-    # Midea app and reading the cloud state: manual mode has four mist levels on wind_speed
+    # Humidifier sn8 20200012 (subtype 0), sold as MSU16UW6SW / SCK-3A60W. Values verified by
+    # changing each setting in the Midea app and reading the cloud state: manual mode has four
+    # mist levels on wind_speed
     # (lowest/low/middle/high, the same table as the U12 lua), auto mode follows the target
     # humidity, sleep forces wind_speed lowest. The ambient light is atmosphere_on_off, and
     # the timers are power_off_timer/power_on_timer with the minutes in time_off/time_on
@@ -347,6 +348,11 @@ DEVICE_MAPPING = {
                 },
                 "power_on_timer": {
                     "device_class": SwitchDeviceClass.SWITCH,
+                },
+                # Warm mist: the device says cold or warm, not off or on.
+                "fog_cold_warm_on_off": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["cold", "warm"],
                 }
             },
             Platform.SELECT: {
@@ -372,6 +378,14 @@ DEVICE_MAPPING = {
                 },
                 "atmosphere_on_off": {
                     "options": ATMOSPHERE_20200012
+                },
+                # Reversed on this model: display_on_off is "off" while the panel is lit. A select,
+                # because a switch always sends "on" to turn on when the current value is on/off.
+                "display_on_off": {
+                    "options": {
+                        "on": {"display_on_off": "off"},
+                        "off": {"display_on_off": "on"}
+                    }
                 },
                 "bright_led": {
                     "options": {

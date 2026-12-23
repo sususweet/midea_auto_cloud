@@ -1946,6 +1946,13 @@
           "pink": "粉色"
         }
       },
+      "display_on_off": {
+        "name": "螢幕顯示",
+        "state": {
+          "on": "開",
+          "off": "關"
+        }
+      },
       "mist_level": {
         "name": "霧量",
         "state": {
@@ -3700,6 +3707,9 @@
       },
       "auto_release_switch": {
         "name": "自動釋放開關"
+      },
+      "fog_cold_warm_on_off": {
+        "name": "暖霧"
       },
       "power_on_timer": {
         "name": "定時開機"
