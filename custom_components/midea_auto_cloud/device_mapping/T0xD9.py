@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from homeassistant.const import Platform, UnitOfElectricPotential, UnitOfTemperature, UnitOfTime
 from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
@@ -82,7 +84,7 @@ DEVICE_MAPPING = {
                 },
                 "db_temperature": {
                     "options": {
-                        "冷水": {"db_temperature": 0},
+                        "cold_water": {"db_temperature": 0},
                         "30℃": {"db_temperature": 3},
                         "40℃": {"db_temperature": 4},
                         "60℃": {"db_temperature": 5},
@@ -680,3 +682,24 @@ DEVICE_MAPPING["38135636"] = {
 
 # subtype fallback for the same cute-duo three-tub protocol.
 DEVICE_MAPPING[("subtype", "13363")] = DEVICE_MAPPING["38135636"]
+
+
+# Little Swan TNDD20-08AIDE. Both drums use the same program and setting table.
+# Keep the selected-drum entities and their IDs from the default profile.
+_TNDD20 = deepcopy(DEVICE_MAPPING["default"])
+_TNDD20_SELECTS = _TNDD20["entities"][Platform.SELECT]
+_TNDD20_SELECTS["db_temperature"]["options"]["cold_water"]["db_temperature"] = 1
+_TNDD20_SELECTS["db_rinse_count"] = {
+    "translation_key": "washer_rinse_count",
+    "options": {
+        "1_time": {"db_rinse_count": 1},
+        "2_times": {"db_rinse_count": 2},
+        "3_times": {"db_rinse_count": 3},
+        "4_times": {"db_rinse_count": 4},
+        "5_times": {"db_rinse_count": 5},
+    },
+}
+_TNDD20["entities"][Platform.SENSOR]["db_progress"] = {
+    "translation_key": "db_wash_stage_code",
+}
+DEVICE_MAPPING[("subtype", "13113")] = _TNDD20
