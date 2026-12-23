@@ -87,7 +87,8 @@ class MideaNumberEntity(MideaEntity, NumberEntity, RestoreEntity):
         if value == "ff":
             value = 0
         try:
-            return float(value)
+            numeric = float(value)
+            return 0 if numeric == self._config.get("auto_value") else numeric
         except (ValueError, TypeError):
             MideaLogger.warning(
                 f"Failed to convert value '{value}' to float for number entity {self._entity_key}"
@@ -138,6 +139,10 @@ class MideaNumberEntity(MideaEntity, NumberEntity, RestoreEntity):
         # T0x44 auto-mode limits), the raw values are strings and comparing a float
         # against them raises "'<' not supported between instances of 'float' and 'str'".
         value = max(self.native_min_value, min(self.native_max_value, value))
+        command_builder = self._config.get("command")
+        if callable(command_builder):
+            await self.async_set_attributes(command_builder(self.device_attributes, value))
+            return
 
         # Prefer command templates. command_if_zero is used when the value is 0
         # (e.g. T0xDB delay: appointment must go "off" together with time 0).

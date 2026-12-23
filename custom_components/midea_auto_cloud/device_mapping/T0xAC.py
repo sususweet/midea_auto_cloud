@@ -15,6 +15,29 @@ _SCREEN_DISPLAY_SWITCH = {
     "state_attribute": "screen_display_now",
 }
 
+
+def _colmo_wind_speed(attributes, value):
+    """Meiju uses zero on the slider for automatic airflow (wire value 102)."""
+    command = {
+        "wind_speed": 102 if value == 0 else int(value),
+        "buzzer_control": attributes["buzzer_control"],
+    }
+    if attributes["single_control"] == 1:
+        return command
+    if attributes["single_control"] != 0:
+        raise ValueError("Unexpected COLMO single_control value")
+    return {
+        **command,
+        "cool_hot_sense": "off",
+        "airoptimization": "off",
+        "total_time_switch": 0,
+        "energy_save": "off",
+        "self_clean": "off",
+        "comfort_sleep": "off",
+        "strong_wind": "off",
+    }
+
+
 DEVICE_MAPPING = {
     "default": {
         "rationale": ["off", "on"],
@@ -2035,6 +2058,18 @@ DEVICE_MAPPING = {
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
                 }
+            },
+            Platform.NUMBER: {
+                "colmo_wind_speed": {
+                    "attribute": "wind_speed",
+                    "min": 0,
+                    "max": 100,
+                    "step": 1,
+                    "mode": "slider",
+                    "unit_of_measurement": PERCENTAGE,
+                    "auto_value": 102,
+                    "command": _colmo_wind_speed,
+                },
             },
             Platform.SENSOR: {
                 "mode": {

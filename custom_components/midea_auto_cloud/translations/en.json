@@ -3697,6 +3697,9 @@
       }
     },
     "number": {
+      "colmo_wind_speed": {
+        "name": "Fan speed (0 = auto)"
+      },
       "voice_level": {
         "name": "Voice Level"
       },
