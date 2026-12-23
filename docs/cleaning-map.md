@@ -27,6 +27,22 @@ coordinate from the robot. While the vacuum is idle the map and marker can be
 as old as the last refresh; the card always shows the map's update time. The
 marker follows new data when the map is refreshed.
 
+## How it works
+
+- The vacuum (`device_type 0xB8`) gets an additional `image.*_cleaning_map`
+  entity. The entity is `read-only`: it only reads cloud data and never sends
+  vacuum commands.
+- The data is fetched from the Midea cloud (`/v1/app2pro/m7/*`), not from the
+  local LAN protocol.
+- The map endpoint is a separate `mzrobo` service (not the MAS cloud `api_url`).
+  It is selected by the existing configured cloud type (`CONF_CLOUD` / account
+  cloud session) using an explicit verified mapping. **Only
+  `https://api-ru.mzrobo.com` is confirmed at the moment.** For other/unconfirmed
+  cloud regions the integration does **not** guess or fall back to RU; it fails
+  with a clear "endpoint not configured for this cloud type" error.
+- After a successful fetch the image and JSON payload are cached locally, so Home
+  Assistant can show the last map after a restart.
+
 ## Map refresh
 
 The image entity refreshes itself while Home Assistant is running. The interval
@@ -107,7 +123,8 @@ discovers the vacuum and battery entities from the map payload. Reload the
 browser page after adding or replacing the resource file. If the card is
 already registered, bump the `?v=` value after updating it.
 
-The current card interface is in Russian. The map, robot names and room names
+The card UI supports Russian, English and Chinese (selected from the Home
+Assistant UI language; fallback: English). The map, robot names and room names
 come from the integration and device data.
 
 ## Implementation and tests

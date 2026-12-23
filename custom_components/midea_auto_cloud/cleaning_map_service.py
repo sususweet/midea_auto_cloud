@@ -47,11 +47,11 @@ async def async_register_cleaning_map_services(hass: HomeAssistant) -> None:
                 image = images.get(entity_id)
                 if image is None:
                     raise ServiceValidationError(
-                        f"Карта уборки для {entity_id} не найдена"
+                        f"Cleaning map entity not found: {entity_id}"
                     )
                 selected.append(image)
         if not selected:
-            raise ServiceValidationError("Карты уборки ещё не загружены")
+            raise ServiceValidationError("No cleaning map entities are loaded")
 
         refresh = bool(call.data.get("refresh", False))
         maps: list[dict[str, Any]] = []

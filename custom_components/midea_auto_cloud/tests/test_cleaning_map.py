@@ -515,7 +515,7 @@ class FakeSession:
 
 class ClientTests(unittest.IsolatedAsyncioTestCase):
     async def test_fetch_merges_optional_metadata(self) -> None:
-        base = cleaning_map.API_BASE_URL
+        base = cleaning_map.get_cleaning_map_base_url("MSmartHome")
         session = FakeSession(
             {
                 "m7/map/whole/get": {
@@ -548,7 +548,10 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
             }
         )
         client = cleaning_map.MideaCleaningMapClient(
-            session, device_id=31885837896298, sn8="510vr0w0"
+            session,
+            device_id=31885837896298,
+            sn8="510vr0w0",
+            base_url=cleaning_map.get_cleaning_map_base_url("MSmartHome"),
         )
         result = await client.async_fetch()
         self.assertEqual(result.floor_name, "First floor")
@@ -605,7 +608,10 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
             }
         )
         result = await cleaning_map.MideaCleaningMapClient(
-            session, device_id=1, sn8="X"
+            session,
+            device_id=1,
+            sn8="X",
+            base_url=cleaning_map.get_cleaning_map_base_url("MSmartHome"),
         ).async_fetch()
         self.assertEqual(result.pixels, bytes([1, 2, 3, 4]))
         self.assertEqual(result.rooms, ())
@@ -632,9 +638,29 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
         )
         with self.assertRaisesRegex(cleaning_map.MideaMapError, "expired"):
             await cleaning_map.MideaCleaningMapClient(
-                session, device_id=1, sn8="X"
+                session,
+                device_id=1,
+                sn8="X",
+                base_url=cleaning_map.get_cleaning_map_base_url("MSmartHome"),
             ).async_fetch()
         self.assertEqual(len(session.calls), 1)
+
+    def test_client_requires_explicit_base_url(self) -> None:
+        with self.assertRaises(cleaning_map.MideaMapError):
+            cleaning_map.MideaCleaningMapClient(
+                FakeSession({}), device_id="1", sn8="X", base_url=""
+            )
+
+    def test_module_has_no_hardcoded_default_regional_endpoint(self) -> None:
+        source = Path(cleaning_map.__file__).read_text(encoding="utf-8")
+        # No hardcoded default regional endpoint constant / default arg.
+        self.assertNotIn('API_BASE_URL = "https://api-ru.mzrobo.com"', source)
+        self.assertNotIn("base_url: str = API_BASE_URL", source)
+        self.assertNotIn("base_url=API_BASE_URL", source)
+        # The only RU host appears as an explicit verified mapping value.
+        self.assertIn('"MSmartHome": "https://api-ru.mzrobo.com"', source)
+        self.assertIn("def get_cleaning_map_base_url(", source)
+
 
 
 if __name__ == "__main__":

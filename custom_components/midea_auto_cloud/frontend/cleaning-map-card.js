@@ -37,28 +37,79 @@ const MAP_COLORS = {
   wallShadow: "rgba(14, 18, 24, 0.82)",
 };
 
-const VACUUM_STATES = {
-  cleaning: "Убирает",
-  docked: "На базе",
-  paused: "Пауза",
-  idle: "Ожидает",
-  returning: "Возвращается",
-  error: "Ошибка",
-  unavailable: "Недоступен",
-  unknown: "Нет данных",
+const STRINGS = {
+  en: {
+    cleaning: "Cleaning", docked: "Docked", paused: "Paused", idle: "Idle", returning: "Returning", error: "Error", unavailable: "Unavailable", unknown: "Unknown",
+    refresh: "Refresh map and route", refresh_short: "Refresh", map_layers: "Map layers", route: "Route", rooms: "Rooms", forbidden_zones: "Forbidden zones", virtual_walls: "Virtual walls",
+    rooms_on_map: "Rooms on map", clear_selection: "Clear selection", cleaning_map: "Cleaning map", cleaning_map_generic: "Cleaning map", robot: "Robot", no_data: "No data",
+    robot_position: "Last route point: {name}, {status}.", map_unavailable: "Map unavailable", no_fresh_data: "No up-to-date map data yet.",
+    load_failed: "Could not load the map. The last attempt is shown in Home Assistant logs.", load_failed_short: "Could not refresh map: {error}",
+    map_not_ready: "Map is not ready yet", loading_last: "Loading the latest map and route...", loading_map: "Loading map", map_load_error: "Could not refresh map",
+    select_robot: "Select a robot to view its map.", no_maps: "No cleaning maps found. Check that the Midea Auto Cloud integration is loaded.",
+    no_rooms: "No rooms were recognized on this map. The route and restrictions are still available.", no_rooms_short: "No rooms recognized",
+    rooms_count_one: "{count} room", rooms_count_other: "{count} rooms", cells_one: "{count} cell", cells_other: "{count} cells",
+    updated: "Updated at {time}", updated_day: "Updated {day} at {time}", on_map: "on map", updated_prefix: "Last update:",
+    route_points: "The map was updated at {time}, but there is no route data yet.",
+    route_old: "The map was updated at {time}. The marker shows the last route point and may be outdated while the robot is idle.",
+    route_shown: "The route on the map shows the last {count} recorded points. The marker is the last point and may be outdated while the robot is idle.",
+    robot_not_marked: "The robot is not marked on the map because the cloud did not return a route point inside the map bounds.",
+  },
+  ru: {
+    cleaning: "Уборка", docked: "На базе", paused: "Пауза", idle: "Ожидает", returning: "Возвращается", error: "Ошибка", unavailable: "Недоступен", unknown: "Нет данных",
+    refresh: "Обновить карту и маршрут", refresh_short: "Обновить", map_layers: "Слои карты", route: "Маршрут", rooms: "Комнаты", forbidden_zones: "Запретные зоны", virtual_walls: "Виртуальные стены",
+    rooms_on_map: "Rooms on map", clear_selection: "Clear", cleaning_map: "Карта уборки", cleaning_map_generic: "Карта уборки", robot: "Робот", no_data: "Нет данных",
+    robot_position: "Последняя точка маршрута: {name}, {status}.", map_unavailable: "Карта недоступна", no_fresh_data: "Актуальных данных карты пока нет.",
+    load_failed: "Не удалось загрузить карту. Последняя попытка видна в журнале Home Assistant.", load_failed_short: "Не удалось обновить карту: {error}",
+    map_not_ready: "Карта ещё не готова", loading_last: "Получаем последнюю карту и маршрут...", loading_map: "Загрузка карты", map_load_error: "Не удалось обновить карту",
+    select_robot: "Выберите робота, чтобы посмотреть его карту.", no_maps: "Карты уборки не найдены. Проверьте, что интеграция Midea Auto Cloud загружена.",
+    no_rooms: "Комнаты на этой карте не распознаны. Маршрут и ограничения всё равно можно смотреть.", no_rooms_short: "Комнаты не распознаны",
+    rooms_count_one: "{count} комната", rooms_count_few: "{count} комнаты", rooms_count_many: "{count} комнат", cells_one: "{count} клетка", cells_few: "{count} клетки", cells_many: "{count} клеток",
+    updated: "Обновлено в {time}", updated_day: "Обновлено {day} в {time}", on_map: "на карте", updated_prefix: "Обновлено:",
+    route_points: "Карта обновлена {time}, но данных маршрута пока нет.",
+    route_old: "Карта обновлена {time}. Маркер показывает последнюю точку маршрута и может быть неактуален, пока робот стоит.",
+    route_shown: "Маршрут на карте показывает последние {count} записанных точек. Маркер — последняя точка и может быть неактуален, пока робот стоит.",
+    robot_not_marked: "Робот на карте не отмечен: облако не вернуло точку маршрута в границах карты.",
+  },
+  zh: {
+    cleaning: "清扫中", docked: "在基座", paused: "已暂停", idle: "待机", returning: "回充中", error: "错误", unavailable: "不可用", unknown: "未知",
+    refresh: "刷新地图和路线", refresh_short: "刷新", map_layers: "地图图层", route: "路线", rooms: "房间", forbidden_zones: "禁区", virtual_walls: "虚拟墙",
+    rooms_on_map: "地图上的房间", clear_selection: "清除选择", cleaning_map: "清扫地图", cleaning_map_generic: "清扫地图", robot: "机器人", no_data: "无数据",
+    robot_position: "最后路线点：{name}，{status}。", map_unavailable: "地图不可用", no_fresh_data: "暂无最新地图数据。",
+    load_failed: "无法加载地图。最后一次尝试可在 Home Assistant 日志中查看。", load_failed_short: "无法刷新地图：{error}",
+    map_not_ready: "地图尚未就绪", loading_last: "正在获取最新地图和路线...", loading_map: "加载地图", map_load_error: "无法刷新地图",
+    select_robot: "请选择一个机器人以查看地图。", no_maps: "未找到清扫地图。请检查 Midea Auto Cloud 集成是否已加载。",
+    no_rooms: "此地图未识别到房间。仍可查看路线和限制区域。", no_rooms_short: "未识别到房间",
+    rooms_count_one: "{count} 个房间", rooms_count_other: "{count} 个房间", cells_one: "{count} 个格子", cells_other: "{count} 个格子",
+    updated: "更新于 {time}", updated_day: "更新于 {day} {time}", on_map: "在地图上", updated_prefix: "更新时间：",
+    route_points: "地图已于 {time} 更新，但暂无路线数据。",
+    route_old: "地图已于 {time} 更新。标记显示最后一个路线点，机器人空闲时可能已过时。",
+    route_shown: "地图上的路线显示最近 {count} 个记录点。标记为最后一个点，机器人空闲时可能已过时。",
+    robot_not_marked: "地图上未标记机器人位置：云端未返回地图范围内的路线点。",
+  },
 };
 
-const ROBOT_MARKER_TONES = {
-  cleaning: "cleaning",
-  returning: "returning",
-  paused: "paused",
-  docked: "docked",
-  error: "error",
-};
+function cardLang(hass) {
+  const raw = String(hass?.locale?.language || hass?.language || "en").toLowerCase();
+  if (raw.startsWith("ru")) return "ru";
+  if (raw.startsWith("zh")) return "zh"; // zh-CN/zh-Hans/zh-Hant fallback to zh strings
+  return "en";
+}
 
-const NUMBER_FORMAT = new Intl.NumberFormat("ru-RU");
+function tr(lang, key, vars = {}) {
+  const dict = STRINGS[lang] || STRINGS.en;
+  let text = dict[key] ?? STRINGS.en[key] ?? key;
+  for (const [name, value] of Object.entries(vars)) text = text.replaceAll(`{${name}}`, String(value));
+  return text;
+}
 
-function plural(n, one, few, many) {
+const ROBOT_MARKER_TONES = { cleaning: "cleaning", returning: "returning", paused: "paused", docked: "docked", error: "error" };
+
+function numberFormat(lang) {
+  const locale = lang === "ru" ? "ru-RU" : lang === "zh" ? "zh-CN" : "en-US";
+  return new Intl.NumberFormat(locale);
+}
+
+function pluralRu(n, one, few, many) {
   const mod10 = n % 10;
   const mod100 = n % 100;
   if (mod10 === 1 && mod100 !== 11) return one;
@@ -89,48 +140,38 @@ function formatShare(share) {
   return `${Math.round(share)}%`;
 }
 
-function formatRoomCount(count) {
-  return `${count} ${plural(count, "комната", "комнаты", "комнат")}`;
+function formatRoomCount(count, lang) {
+  if (lang === "ru") return pluralRu(count, tr(lang, "rooms_count_one", {count}), tr(lang, "rooms_count_few", {count}), tr(lang, "rooms_count_many", {count}));
+  const key = count === 1 ? "rooms_count_one" : "rooms_count_other";
+  return tr(lang, key, {count});
 }
 
-function formatCellCount(count) {
-  return `${NUMBER_FORMAT.format(count)} ${plural(
-    count,
-    "клетка",
-    "клетки",
-    "клеток"
-  )}`;
+function formatCellCount(count, lang) {
+  const n = numberFormat(lang).format(count);
+  if (lang === "ru") return pluralRu(count, tr(lang, "cells_one", {count:n}), tr(lang, "cells_few", {count:n}), tr(lang, "cells_many", {count:n}));
+  const key = count === 1 ? "cells_one" : "cells_other";
+  return tr(lang, key, {count:n});
 }
 
-function formatUpdated(iso, now = new Date()) {
+function formatUpdated(iso, lang, now = new Date()) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  const time = date.toLocaleTimeString("ru-RU", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  if (date.toDateString() === now.toDateString()) {
-    return `Обновлено в ${time}`;
-  }
-  const day = date.toLocaleDateString("ru-RU", {
-    day: "numeric",
-    month: "short",
-  });
-  return `Обновлено ${day} в ${time}`;
+  const locale = lang === "ru" ? "ru-RU" : lang === "zh" ? "zh-CN" : "en-US";
+  const time = date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  if (date.toDateString() === now.toDateString()) return tr(lang, "updated", {time});
+  const day = date.toLocaleDateString(locale, { day: "numeric", month: "short" });
+  return tr(lang, "updated_day", {day, time});
 }
 
-function vacuumStatus(state) {
-  if (!state) return "Нет данных";
-  return VACUUM_STATES[state] || state;
+function vacuumStatus(state, lang) {
+  if (!state) return tr(lang, "unknown");
+  const dict = STRINGS[lang] || STRINGS.en;
+  return dict[state] || STRINGS.en[state] || state;
 }
 
-function robotMarkerInfo(state) {
+function robotMarkerInfo(state, lang) {
   const tone = ROBOT_MARKER_TONES[state] || "idle";
-  return {
-    tone,
-    status: vacuumStatus(state),
-    moving: tone === "cleaning" || tone === "returning",
-  };
+  return { tone, status: vacuumStatus(state, lang), moving: tone === "cleaning" || tone === "returning" };
 }
 
 function lastTrackPoint(map) {
@@ -899,8 +940,8 @@ const TEMPLATE = `
           </div>
         </div>
         <div class="head-right">
-          <div class="robot-tabs" role="tablist" aria-label="Выбор пылесоса"></div>
-          <button type="button" class="icon-btn refresh-btn" title="Обновить карту с облака" aria-label="Обновить карту с облака">
+          <div class="robot-tabs" role="tablist" aria-label="Robots"></div>
+          <button type="button" class="icon-btn refresh-btn" title="Refresh map" aria-label="Refresh map">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4"/>
               <path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/>
@@ -912,7 +953,7 @@ const TEMPLATE = `
       <div class="content">
         <section class="map-panel">
           <div class="viewport">
-            <canvas class="map-canvas" role="img" aria-label="Карта уборки"></canvas>
+            <canvas class="map-canvas" role="img" aria-label="Cleaning map"></canvas>
             <div class="labels"></div>
             <div class="robot-marker" role="img" hidden>
               <span class="robot-beacon" aria-hidden="true">
@@ -932,37 +973,37 @@ const TEMPLATE = `
               <div class="spinner"></div>
               <div class="state-title"></div>
               <div class="state-detail"></div>
-              <button type="button" class="retry-btn" hidden>Повторить</button>
+              <button type="button" class="retry-btn" hidden>Retry / Retry / 重试</button>
             </div>
-            <div class="zoom-tools" role="group" aria-label="Масштаб карты">
-              <button type="button" class="zoom-btn zoom-out" aria-label="Уменьшить карту">−</button>
-              <button type="button" class="zoom-readout" title="Сбросить масштаб">100%</button>
-              <button type="button" class="zoom-btn zoom-in" aria-label="Увеличить карту">+</button>
+            <div class="zoom-tools" role="group" aria-label="Map zoom">
+              <button type="button" class="zoom-btn zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" class="zoom-readout" title="Reset zoom">100%</button>
+              <button type="button" class="zoom-btn zoom-in" aria-label="Zoom in">+</button>
             </div>
           </div>
 
-          <div class="layers" role="group" aria-label="Слои карты">
+          <div class="layers" role="group" aria-label="Map layers">
             <button type="button" class="layer-toggle" data-layer="track" aria-pressed="true">
               <span class="layer-glyph route-glyph" aria-hidden="true"></span>
-              <span>Маршрут</span><span class="layer-count"></span>
+              <span class="i18n-route">Route</span><span class="layer-count"></span>
             </button>
             <button type="button" class="layer-toggle" data-layer="rooms" aria-pressed="true">
               <span class="layer-glyph rooms-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span>Комнаты</span><span class="layer-count"></span>
+              <span class="i18n-rooms">Rooms</span><span class="layer-count"></span>
             </button>
             <button type="button" class="layer-toggle" data-layer="forbidden" aria-pressed="true">
               <span class="layer-glyph zone-glyph" aria-hidden="true"></span>
-              <span>Запретные зоны</span><span class="layer-count"></span>
+              <span class="i18n-forbidden">Forbidden zones</span><span class="layer-count"></span>
             </button>
             <button type="button" class="layer-toggle" data-layer="walls" aria-pressed="true">
               <span class="layer-glyph wall-glyph" aria-hidden="true"></span>
-              <span>Виртуальные стены</span><span class="layer-count"></span>
+              <span class="i18n-walls">Virtual walls</span><span class="layer-count"></span>
             </button>
           </div>
         </section>
 
-        <aside class="sidebar" aria-label="Комнаты на карте">
-          <div class="side-head"><span>Комнаты</span><span class="room-count"></span></div>
+        <aside class="sidebar" aria-label="Rooms on map">
+          <div class="side-head"><span class="i18n-rooms">Rooms</span><span class="room-count"></span></div>
           <div class="rooms-list"></div>
           <div class="side-empty" hidden></div>
         </aside>
@@ -970,11 +1011,11 @@ const TEMPLATE = `
 
       <footer class="foot">
         <div class="foot-left">
-          <div class="hint">Нажмите на комнату, чтобы увидеть её долю площади</div>
+          <div class="hint i18n-hint">Click a room to highlight it on the map. Click again to clear.</div>
           <div class="selection-banner" hidden>
             <span class="room-dot sel-dot"></span>
             <span class="sel-text"></span>
-            <button type="button" class="sel-clear" title="Снять выбор" aria-label="Снять выбор комнаты">×</button>
+            <button type="button" class="sel-clear" title="Clear selection" aria-label="Clear selection">×</button>
           </div>
         </div>
         <div class="updated"></div>
@@ -1079,7 +1120,7 @@ if (!customElements.get(CARD_TAG)) {
 
     setConfig(config) {
       if (!config || typeof config !== "object") {
-        throw new Error("Для карты уборки нужен entity или список entities");
+        throw new Error("Cleaning map card requires `entity` or `entities`");
       }
       const raw = [];
       if (Array.isArray(config.entities)) raw.push(...config.entities);
@@ -1097,14 +1138,14 @@ if (!customElements.get(CARD_TAG)) {
           name = typeof item.name === "string" ? item.name : undefined;
         }
         if (typeof entity !== "string" || !entity.startsWith("image.")) {
-          throw new Error("Укажите entity карты уборки, например image.valera_cleaning_map");
+          throw new Error("Set a cleaning map entity, e.g. image.my_vacuum_cleaning_map");
         }
         if (seen.has(entity)) continue;
         seen.add(entity);
         entries.push({ entity, name });
       }
       if (!entries.length) {
-        throw new Error("Добавьте хотя бы одну карту уборки в entities");
+        throw new Error("Add at least one cleaning map entity to `entities`");
       }
 
       this._config = config;
@@ -1134,7 +1175,7 @@ if (!customElements.get(CARD_TAG)) {
       this._titleEl.textContent =
         typeof config.title === "string" && config.title.trim()
           ? config.title.trim()
-          : "Карта уборки";
+          : "Cleaning map";
       this._buildRobotTabs();
       this._applyActiveMap();
       if (this._hass?.callWS && this.isConnected) this._fetchMaps(false);
@@ -1142,6 +1183,7 @@ if (!customElements.get(CARD_TAG)) {
 
     set hass(hass) {
       this._hass = hass;
+      this._lang = cardLang(hass);
       if (!this._config) return;
       const stateChanges = [];
       for (const entry of this._entries) {
@@ -1308,7 +1350,7 @@ if (!customElements.get(CARD_TAG)) {
       if (entry?.name) return entry.name;
       const friendly = this._hass?.states?.[entityId]?.attributes?.friendly_name;
       if (typeof friendly === "string") {
-        const cleaned = friendly.replace(/\s+Карта уборки\s*$/i, "").trim();
+        const cleaned = friendly.replace(/\s+(Cleaning map|\u041a\u0430\u0440\u0442\u0430 \u0443\u0431\u043e\u0440\u043a\u0438|\u6e05\u626b\u5730\u56fe)\s*$/i, "").trim();
         if (cleaned) return cleaned;
       }
       const suffix = entityId.split(".").slice(1).join(".");
@@ -1326,7 +1368,7 @@ if (!customElements.get(CARD_TAG)) {
         nodes.button.tabIndex = active ? 0 : -1;
         nodes.name.textContent = this._robotName(entry.entity);
         const map = this._maps.get(entry.entity);
-        const status = map ? vacuumStatus(this._hass?.states?.[map.vacuum_entity_id]?.state) : "Загрузка…";
+        const status = map ? vacuumStatus(this._hass?.states?.[map.vacuum_entity_id]?.state, this._lang || "en") : tr(this._lang || "en", "loading_map");
         nodes.status.textContent = status;
         const batteryRaw = map
           ? this._hass?.states?.[map.battery_entity_id]?.state
@@ -1364,7 +1406,7 @@ if (!customElements.get(CARD_TAG)) {
 
     _robotMarkerInfo(map = this._map) {
       const state = map ? this._hass?.states?.[map.vacuum_entity_id]?.state : undefined;
-      return robotMarkerInfo(state);
+      return robotMarkerInfo(state, this._lang || "en");
     }
 
     _updateRobotMarkerMeta() {
@@ -1380,7 +1422,7 @@ if (!customElements.get(CARD_TAG)) {
       this._robotMarker.classList.toggle("is-moving", info.moving);
       this._robotMarker.setAttribute(
         "aria-label",
-        `Последняя точка маршрута: ${name}, ${info.status}.`
+        tr(this._lang || 'en', 'robot_position', {name, status: info.status})
       );
       return info;
     }
@@ -1407,7 +1449,7 @@ if (!customElements.get(CARD_TAG)) {
         const response = result?.response ?? result;
         const maps = response?.maps;
         if (!Array.isArray(maps)) {
-          throw new Error("Home Assistant вернул неожиданный ответ без maps");
+          throw new Error("Home Assistant returned an unexpected response (no maps)");
         }
         for (const map of maps) {
           if (map && typeof map.entity_id === "string") {
@@ -1431,12 +1473,12 @@ if (!customElements.get(CARD_TAG)) {
     _friendlyError(err) {
       const raw = err?.message || String(err);
       if (/not found|unknown command|unknown service|Service not found/i.test(raw)) {
-        return "Сервис карты уборки ещё не зарегистрирован. Перезагрузите Home Assistant.";
+        return tr(this._lang || 'en', 'no_maps');
       }
       if (/timeout|network|websocket|connection|fetch/i.test(raw)) {
-        return "Не удалось связаться с Home Assistant. Проверьте соединение и попробуйте ещё раз.";
+        return tr(this._lang || 'en', 'load_failed');
       }
-      if (/Не удалось обновить карту уборки/.test(raw)) {
+      if (/Failed to refresh cleaning map data|\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u043a\u0430\u0440\u0442\u0443/.test(raw)) {
         return raw;
       }
       return raw.length > 420 ? `${raw.slice(0, 420)}…` : raw;
@@ -1452,23 +1494,23 @@ if (!customElements.get(CARD_TAG)) {
         this._stateSpinner.hidden = false;
         this._retryBtn.hidden = true;
         if (loading) {
-          this._stateTitle.textContent = "Загружаю карту…";
-          this._stateDetail.textContent = "Получаю структуру комнат и последний маршрут из Home Assistant";
+          this._stateTitle.textContent = tr(this._lang || 'en', 'loading_map');
+          this._stateDetail.textContent = tr(this._lang || 'en', 'loading_last');
         } else if (this._error) {
           this._stateSpinner.hidden = true;
-          this._stateTitle.textContent = "Не удалось загрузить карту";
+          this._stateTitle.textContent = tr(this._lang || 'en', 'map_load_error');
           this._stateDetail.textContent = this._error;
           this._retryBtn.hidden = false;
         } else {
-          this._stateTitle.textContent = "Карта пока не готова";
-          this._stateDetail.textContent = "Нажмите «Повторить», чтобы запросить данные ещё раз.";
+          this._stateTitle.textContent = tr(this._lang || 'en', 'map_not_ready');
+          this._stateDetail.textContent = tr(this._lang || 'en', 'no_fresh_data');
           this._retryBtn.hidden = false;
         }
       } else {
         this._stateOverlay.hidden = true;
       }
       if (!this._loading && this._error && map) {
-        this._showToast(`Не удалось обновить карту: ${this._error}`);
+        this._showToast(tr(this._lang || 'en', 'load_failed_short', {error: this._error}));
       }
     }
 
@@ -1477,7 +1519,7 @@ if (!customElements.get(CARD_TAG)) {
       clearTimeout(this._toastTimer);
       this._stateOverlay.hidden = false;
       this._stateSpinner.hidden = true;
-      this._stateTitle.textContent = "Не удалось обновить карту";
+      this._stateTitle.textContent = tr(this._lang || 'en', 'map_load_error');
       this._stateDetail.textContent = text;
       this._retryBtn.hidden = true;
       this._stateOverlay.style.background = "rgba(20,24,31,.32)";
@@ -1508,7 +1550,7 @@ if (!customElements.get(CARD_TAG)) {
         this._canvas.width = 0;
         this._canvas.height = 0;
         this._canvas.style.cursor = "default";
-        this._subtitleEl.textContent = this._loading ? "Загрузка…" : "";
+        this._subtitleEl.textContent = this._loading ? tr(this._lang || "en", "loading_map") : "";
         this._updatedEl.textContent = "";
         this._updateLayerUI();
         this._updateZoomUI();
@@ -1583,13 +1625,13 @@ if (!customElements.get(CARD_TAG)) {
         label.className = "room-label";
         label.dataset.roomId = String(id);
         label.style.setProperty("--room-color", color);
-        label.setAttribute("aria-label", `${room.label || `Комната ${id}`}, ${formatShare(share)} площади карты`);
+        label.setAttribute("aria-label", `${room.label || `Room ${id}`}, ${formatShare(share)}`);
         const labelDot = document.createElement("span");
         labelDot.className = "room-dot";
         labelDot.style.background = color;
         const labelText = document.createElement("span");
         labelText.className = "label-text";
-        labelText.textContent = room.label || `Комната ${id}`;
+        labelText.textContent = room.label || `Room ${id}`;
         label.append(labelDot, labelText);
         label.addEventListener("click", (event) => {
           event.stopPropagation();
@@ -1605,18 +1647,18 @@ if (!customElements.get(CARD_TAG)) {
         row.setAttribute("aria-pressed", "false");
         row.setAttribute(
           "aria-label",
-          `${room.label || `Комната ${id}`}, ${formatShare(share)} площади карты`
+          `${room.label || `Room ${id}`}, ${formatShare(share)}`
         );
         const rowDot = document.createElement("span");
         rowDot.className = "room-dot";
         rowDot.style.background = color;
         const rowName = document.createElement("span");
         rowName.className = "room-name";
-        rowName.textContent = room.label || `Комната ${id}`;
+        rowName.textContent = room.label || `Room ${id}`;
         const rowShare = document.createElement("span");
         rowShare.className = "room-share";
         rowShare.textContent = formatShare(share);
-        row.title = `${formatCellCount(Number(room.area) || 0)} на карте`;
+        row.title = `${formatCellCount(Number(room.area) || 0, this._lang || 'en')} ${tr(this._lang || 'en','on_map')}`;
         row.append(rowDot, rowName, rowShare);
         row.addEventListener("click", () => this._selectRoom(id));
         list.append(row);
@@ -1624,11 +1666,11 @@ if (!customElements.get(CARD_TAG)) {
       }
 
       const hasRooms = rooms.length > 0;
-      this._$(".room-count").textContent = hasRooms ? formatRoomCount(rooms.length) : "";
+      this._$(".room-count").textContent = hasRooms ? formatRoomCount(rooms.length, this._lang || "en") : "";
       this._$(".side-empty").hidden = hasRooms;
       this._$(".side-empty").textContent = hasRooms
         ? ""
-        : "Комнаты на этой карте пока не распознаны. Цветную сетку и маршрут всё равно можно смотреть.";
+        : tr(this._lang || 'en', 'no_rooms');
       this._viewport.classList.toggle("rooms-off", !this._layers.rooms);
     }
 
@@ -1641,17 +1683,17 @@ if (!customElements.get(CARD_TAG)) {
       const parts = [];
       if (map.floor_name) parts.push(map.floor_name);
       if (Array.isArray(map.rooms) && map.rooms.length) {
-        parts.push(formatRoomCount(map.rooms.length));
+        parts.push(formatRoomCount(map.rooms.length, this._lang || "en"));
       } else {
-        parts.push("комнаты не распознаны");
+        parts.push(tr(this._lang || 'en', 'no_rooms_short'));
       }
       this._subtitleEl.textContent = parts.join(" · ");
       this._canvas.setAttribute(
         "aria-label",
-        `Карта уборки: ${this._robotName(this._activeId)}, ${parts.join(", ")}. ` +
-          "Комнаты можно выбирать в списке или нажатием на подписи."
+        `${tr(this._lang || 'en', 'cleaning_map')}: ${this._robotName(this._activeId)}, ${parts.join(", ")}. ` +
+          (this._lang === 'ru' ? 'Комнаты можно выбирать в списке или на карте.' : this._lang === 'zh' ? '可在列表或地图上选择房间。' : 'Rooms can be selected in the list or on the map.')
       );
-      this._updatedEl.textContent = map.updated ? formatUpdated(map.updated) : "";
+      this._updatedEl.textContent = map.updated ? formatUpdated(map.updated, this._lang || "en") : "";
     }
 
     _updateLayerUI() {
@@ -1732,8 +1774,8 @@ if (!customElements.get(CARD_TAG)) {
         banner.querySelector(".sel-dot").style.background =
           room.color || ROOM_FALLBACK[(Number(room.id) - 1) % ROOM_FALLBACK.length];
         banner.querySelector(".sel-text").textContent =
-          `${room.label || `Комната ${room.id}`} — ${formatShare(share)} площади карты · ` +
-          formatCellCount(Number(room.area) || 0);
+          `${room.label || `Room ${room.id}`} — ${formatShare(share)} · ` +
+          formatCellCount(Number(room.area) || 0, this._lang || "en");
       }
       this._updateHeaderText();
       if (render) this._requestRender();
@@ -1901,7 +1943,7 @@ if (!customElements.get(CARD_TAG)) {
         dot.style.background =
           room.color || ROOM_FALLBACK[(Number(room.id) - 1) % ROOM_FALLBACK.length];
       }
-      this._tooltipText.textContent = `${room.label || `Комната ${room.id}`} · ${formatShare(share)}`;
+      this._tooltipText.textContent = `${room.label || `Room ${room.id}`} · ${formatShare(share)}`;
       this._tooltip.hidden = false;
       const vw = viewport.clientWidth;
       const vh = viewport.clientHeight;
@@ -2072,7 +2114,24 @@ if (!customElements.get(CARD_TAG)) {
       return canvas;
     }
 
-    _render() {
+    _applyI18n() {
+    const lang = this._lang || "en";
+    const setText = (sel, key) => { const el = this._$(sel); if (el) el.textContent = tr(lang, key); };
+    const setAttr = (sel, key, attr) => { const el = this._$(sel); if (el) el.setAttribute(attr, tr(lang, key)); };
+    setAttr('.refresh-btn','refresh','title'); setAttr('.refresh-btn','refresh','aria-label');
+    setText('.i18n-route','route'); setText('.i18n-rooms','rooms'); setText('.i18n-forbidden','forbidden_zones'); setText('.i18n-walls','virtual_walls'); setText('.i18n-rooms-head','rooms');
+    setAttr('.sel-clear','clear_selection','title'); setAttr('.sel-clear','clear_selection','aria-label');
+    const zoomIn=this._$('.zoom-in'); if(zoomIn){const v=lang==='ru'?'Приблизить':lang==='zh'?'放大':'Zoom in'; zoomIn.title=v; zoomIn.setAttribute('aria-label',v);} 
+    const zoomOut=this._$('.zoom-out'); if(zoomOut){const v=lang==='ru'?'Отдалить':lang==='zh'?'缩小':'Zoom out'; zoomOut.title=v; zoomOut.setAttribute('aria-label',v);} 
+    const reset=this._$('.zoom-reset'); if(reset){const v=lang==='ru'?'Сбросить вид':lang==='zh'?'重置视图':'Reset view'; reset.title=v; reset.setAttribute('aria-label',v);} 
+    const retry=this._$('.retry-btn'); if(retry) retry.textContent = lang==='ru'?'Повторить':lang==='zh'?'重试':'Retry';
+    const tabs=this._$('.robot-tabs'); if(tabs) tabs.setAttribute('aria-label', lang==='ru'?'Выбор робота':lang==='zh'?'机器人选择':'Robots');
+    const canvas=this._$('.map-canvas'); if(canvas) canvas.setAttribute('aria-label', tr(lang,'cleaning_map'));
+    const layers=this._$('.layers'); if(layers) layers.setAttribute('aria-label', tr(lang,'map_layers'));
+    const sidebar=this._$('.sidebar'); if(sidebar) sidebar.setAttribute('aria-label', tr(lang,'rooms_on_map'));
+  }
+
+  _render() {
       const map = this._map;
       if (!map || !map.width || !map.height) return;
       const canvas = this._canvas;
@@ -2203,7 +2262,7 @@ if (!customElements.get(CARD_TAG)) {
   window.customCards.push({
     type: CARD_TAG,
     name: "Midea Cleaning Map",
-    description: "Интерактивная карта уборки Midea: комнаты, маршрут, зоны и стены",
+    description: "Interactive Midea cleaning map: rooms, route and zones",
     preview: false,
   });
   console.info(`%c ${CARD_TAG} %c v${CARD_VERSION} `, "color: #14181f; background: #ffe25a; font-weight: 700;", "color: #14181f; background: #7ed682;");

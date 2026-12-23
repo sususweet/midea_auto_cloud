@@ -21,9 +21,11 @@ from homeassistant.util import dt as dt_util
 from .const import DOMAIN
 from .core.cleaning_map import (
     MideaCleaningMapClient,
+    MideaMapError,
     CleaningMap,
     cleaning_map_refresh_interval,
     cleaning_map_to_payload,
+    get_cleaning_map_base_url,
     render_cleaning_map_png,
     track_points_in_bounds,
 )
@@ -80,11 +82,8 @@ class MideaCleaningMapImage(ImageEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(device.device_id))}
         )
-        self._client = MideaCleaningMapClient(
-            session,
-            device_id=device.device_id,
-            sn8=getattr(device, "model", None) or getattr(device, "sn8", ""),
-        )
+        cloud_name = getattr(getattr(device, "cloud", None), "cloud_name", None)
+        self._map_base_url: str | None = None
         self._store = Store(
             hass,
             STORAGE_VERSION,
@@ -101,6 +100,25 @@ class MideaCleaningMapImage(ImageEntity):
         self._refresh_lock = asyncio.Lock()
         self._vacuum_status = self._current_work_status()
         self._last_error: str | None = None
+        self._map_base_url: str | None = None
+        self._client: MideaCleaningMapClient | None = None
+        cloud_name = getattr(getattr(device, "cloud", None), "cloud_name", None)
+        try:
+            self._map_base_url = get_cleaning_map_base_url(cloud_name)
+            self._client = MideaCleaningMapClient(
+                session,
+                device_id=device.device_id,
+                sn8=getattr(device, "model", None) or getattr(device, "sn8", ""),
+                base_url=self._map_base_url,
+            )
+        except MideaMapError as err:
+            self._last_error = str(err)
+            _LOGGER.warning(
+                "Cleaning map is not available for %s (cloud=%s): %s",
+                self._device_name,
+                cloud_name,
+                err,
+            )
 
     @property
     def available(self) -> bool:
@@ -242,6 +260,11 @@ class MideaCleaningMapImage(ImageEntity):
             if not force and not self._is_due():
                 return True
             try:
+                if self._client is None:
+                    raise MideaMapError(
+                        self._last_error
+                        or "Cleaning map endpoint is not configured for this cloud type."
+                    )
                 map_data: CleaningMap = await self._client.async_fetch()
                 png = await self.hass.async_add_executor_job(
                     render_cleaning_map_png, map_data
@@ -292,11 +315,11 @@ class MideaCleaningMapImage(ImageEntity):
             refreshed = await self._async_refresh(force=True)
             if not refreshed and (refresh or self._map_data is None):
                 raise HomeAssistantError(
-                    "Не удалось обновить карту уборки"
+                    "Failed to refresh cleaning map data"
                     + (f": {self._last_error}" if self._last_error else "")
                 )
         if self._map_data is None:
-            raise HomeAssistantError("Карта уборки ещё не загружена")
+            raise HomeAssistantError("Cleaning map is not loaded yet")
         return self._map_data
 
     async def async_update(self) -> None:

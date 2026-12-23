@@ -23,7 +23,14 @@ from typing import Any
 
 _LOGGER = logging.getLogger(__name__)
 
-API_BASE_URL = "https://api-ru.mzrobo.com"
+# Map API is a separate mzrobo service (not the MAS proxy api_url used by the
+# cloud session). Only the RU endpoint is verified so far; selection is based on
+# the configured cloud type so unsupported regions fail explicitly instead of
+# being routed to the wrong region.
+CLEANING_MAP_BASE_URLS: dict[str, str] = {
+    "MSmartHome": "https://api-ru.mzrobo.com",
+    "美的美居": "https://api-ru.mzrobo.com",
+}
 MAP_API_TOKEN = "c040de61-fe4a-442b-ace2-dcf3ba032a12"
 MAP_WHOLE_PATH = "/v1/app2pro/m7/map/whole/get"
 MAP_PARTITION_PATH = "/v1/app2pro/m7/partition/get"
@@ -32,6 +39,22 @@ MAP_TRACK_PATH = "/v1/app2pro/m7/track/whole/get"
 MAP_VIRTUAL_PATH = "/v1/app2pro/m7/virtual/get"
 MAP_FORBIDDEN_PATH = "/v1/app2pro/m7/forbidden/get"
 REQUEST_TIMEOUT = 4.0
+
+
+class MideaMapError(Exception):
+    """Raised when the cloud returns an unusable map response."""
+
+
+def get_cleaning_map_base_url(cloud_name: str | None) -> str:
+    """Return the mzrobo map API base URL for a configured cloud type."""
+    if cloud_name:
+        base_url = CLEANING_MAP_BASE_URLS.get(cloud_name)
+        if base_url:
+            return base_url.rstrip("/")
+    raise MideaMapError(
+        "Cleaning map API endpoint is not configured for cloud type "
+        f"{cloud_name!r}. Only verified cloud/region mappings are supported."
+    )
 MAX_MAP_SIDE = 4096
 MAX_TRACK_POINTS = 200_000
 TRACK_GAP_LIMIT = 25.0
@@ -75,10 +98,6 @@ FORBIDDEN_COLOR = (255, 155, 85)
 FORBIDDEN_FILL = (255, 145, 77, 54)
 VIRTUAL_WALL_COLOR = (255, 94, 133)
 LEGEND_HEIGHT = 26
-
-
-class MideaMapError(Exception):
-    """Raised when the cloud returns an unusable map response."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -348,14 +367,23 @@ class MideaCleaningMapClient:
         *,
         device_id: int | str,
         sn8: str,
-        base_url: str = API_BASE_URL,
+        base_url: str,
         timeout: float = REQUEST_TIMEOUT,
     ) -> None:
+        if not base_url:
+            raise MideaMapError(
+                "Cleaning map API base URL is required (resolved from cloud type)."
+            )
         self._session = session
         self._device_id = self._format_device_id(device_id)
         self._sn8 = str(sn8 or "").upper()
         self._base_url = base_url.rstrip("/")
         self._timeout = timeout
+
+    @property
+    def base_url(self) -> str:
+        """Configured mzrobo map API base URL."""
+        return self._base_url
 
     @staticmethod
     def _format_device_id(device_id: int | str) -> str:
