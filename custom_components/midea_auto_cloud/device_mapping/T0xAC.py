@@ -6,6 +6,7 @@ from ..const import CONCENTRATION_PARTS_PER_MILLION, CONCENTRATION_MICROGRAMS_PE
 from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
 # from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.switch import SwitchDeviceClass
+from homeassistant.exceptions import HomeAssistantError
 
 # screen_display: Lua T_0000_AC_10006481 treats any non-nil value as LED toggle;
 # state is reported on screen_display_now (on/off).
@@ -14,6 +15,20 @@ _SCREEN_DISPLAY_SWITCH = {
     "translation_key": "display_on_off",
     "state_attribute": "screen_display_now",
 }
+
+
+def _colmo_dry(attributes, turn_on):
+    """Dry the indoor coil after shutdown in supported operating modes."""
+    if turn_on and (
+        attributes["power"] != "on"
+        or attributes["mode"] not in ("cool", "dry", "dryconstant")
+    ):
+        raise HomeAssistantError("Enable coil drying while cooling or dehumidifying")
+    curve = attributes.get("comfort_sleep_curve")
+    if attributes["single_control"] == 0 and attributes["comfort_sleep"] == "on" and isinstance(curve, str):
+        return {"comfort_sleep_curve": curve}
+    return {}
+
 
 DEVICE_MAPPING = {
     "default": {
@@ -2073,6 +2088,11 @@ DEVICE_MAPPING = {
             Platform.SWITCH: {
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "dry": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "command": _colmo_dry,
+                    "include_current": ["buzzer_control"],
                 },
                 "follow_body_sense": {
                     "device_class": SwitchDeviceClass.SWITCH,

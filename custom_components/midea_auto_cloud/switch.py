@@ -129,6 +129,8 @@ class MideaSwitchEntity(MideaEntity, SwitchEntity):
         command = self._config.get("command_on" if turn_on else "command_off")
         if command is None:
             command = self._config.get("command")
+        if callable(command):
+            command = command(self.device_attributes, turn_on)
         # Companion attrs that should receive the same on/off wire value
         # (e.g. T0xDB Turbo flips speedy + old_speedy + fast_clean_wash together).
         also_set = self._config.get("also_set") or []
