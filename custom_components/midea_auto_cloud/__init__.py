@@ -32,6 +32,8 @@ from homeassistant.const import (
 
 from .core.logger import MideaLogger
 from .core.device import MiedaDevice
+from .thing_environment_sensor import ThingEnvironmentSensor, is_meiju_environment_sensor
+from .thing_switch import ThingSwitchDevice, switch_mapping, switch_profile
 from .data_coordinator import MideaDataUpdateCoordinator
 from .core.cloud import get_midea_cloud
 from .core import session_store
@@ -103,6 +105,7 @@ def get_device_mapping(
         sn8: str = "",
         subtype: int | None = None,
         category: str | None = None,
+        cloud_app_id: str | None = None,
 ) -> dict:
     """按 subtype -> sn8 -> default_category -> default 的优先级选择映射。"""
     # 没有任何映射直接返回空
@@ -151,6 +154,8 @@ def get_device_mapping(
             f"No mapping found for sn8 {sn8} subtype {subtype} category {category} in type {'T0x%02X' % device_type}"
         )
 
+    if result and "cloud_app_id" in result and result["cloud_app_id"] != cloud_app_id:
+        return {}
     return result
 
 
@@ -265,6 +270,7 @@ async def load_device_config(
     subtype=None,
     category=None,
     device_id=None,
+    device=None,
 ):
     """Load builtin mapping, apply optional per-device overlay, then cloud stats.
 
@@ -274,23 +280,27 @@ async def load_device_config(
     """
     json_data = {}
 
-    device_path = f".device_mapping.{'T0x%02X' % device_type}"
-    try:
-        mapping_module = await import_module_async(device_path)
-        device_mappings = getattr(mapping_module, "DEVICE_MAPPING", {}) or {}
-        json_data = get_device_mapping(
-            device_mappings=device_mappings,
-            device_type=device_type,
-            sn8=sn8,
-            subtype=subtype,
-            category=category,
-        )
-    except ModuleNotFoundError:
-        # 输出详细的设备信息以便调试
-        MideaLogger.warning(
-            f"Can't load mapping file for type {'T0x%02X' % device_type}. "
-            f"sn8: {sn8}, subtype: {subtype}, category: {category}. "
-        )
+    if isinstance(device, ThingSwitchDevice):
+        json_data = switch_mapping(device.thing_profile)
+    else:
+        device_path = f".device_mapping.{'T0x%02X' % device_type}"
+        try:
+            mapping_module = await import_module_async(device_path)
+            device_mappings = getattr(mapping_module, "DEVICE_MAPPING", {}) or {}
+            json_data = get_device_mapping(
+                device_mappings=device_mappings,
+                device_type=device_type,
+                sn8=sn8,
+                subtype=subtype,
+                category=category,
+                cloud_app_id=getattr(getattr(device, "_cloud", None), "APP_ID", None),
+            )
+        except ModuleNotFoundError:
+            # 输出详细的设备信息以便调试
+            MideaLogger.warning(
+                f"Can't load mapping file for type {'T0x%02X' % device_type}. "
+                f"sn8: {sn8}, subtype: {subtype}, category: {category}. "
+            )
 
     from .mapping_overlay import apply_device_overlay
 
@@ -551,7 +561,14 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry):
                             MideaLogger.warning(f"Failed to download plugin for {info.get(CONF_NAME)}: {e}")
 
                         try:
-                            device = MiedaDevice(
+                            profile = switch_profile(cloud, info)
+                            if profile:
+                                device_class = ThingSwitchDevice
+                            elif is_meiju_environment_sensor(cloud, info):
+                                device_class = ThingEnvironmentSensor
+                            else:
+                                device_class = MiedaDevice
+                            device = device_class(
                                 name=info.get(CONF_NAME),
                                 device_id=appliance_code,
                                 device_type=info.get(CONF_TYPE),
@@ -570,6 +587,8 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry):
                                 lua_file=file,
                                 cloud=cloud,
                             )
+                            if profile:
+                                device.configure_thing(profile)
                             # Needed by T0x45 super-gateway panel/switch/query (spid).
                             if info.get(CONF_SMART_PRODUCT_ID) is not None:
                                 device.attributes["smart_product_id"] = info.get(
@@ -586,6 +605,7 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry):
                                     device.subtype,
                                     device.category,
                                     device_id=appliance_code,
+                                    device=device,
                                 ) or {}
                             except Exception:
                                 mapping = {}

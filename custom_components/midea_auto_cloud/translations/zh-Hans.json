@@ -943,9 +943,9 @@
           "on": "摆动",
           "off": "关闭",
           "top": "上",
-          "upper": "斜上",
+          "upper": "偏上",
           "middle": "中",
-          "lower": "斜下",
+          "lower": "偏下",
           "bottom": "下"
         }
       },
@@ -2239,6 +2239,9 @@
       }
     },
     "sensor": {
+      "filter_score": {
+        "name": "空调滤网洁净度积分"
+      },
       "indoor_humidity": {
         "name": "室内湿度"
       },
@@ -3886,6 +3889,9 @@
       "wash_strength": {
         "name": "水流强度"
       },
+      "pmv": {
+        "name": "PMV"
+      },
       "custom_temperature_1": {
         "name": "自定义温度1"
       },
@@ -4014,6 +4020,15 @@
       }
     },
     "switch": {
+      "relay_1": {
+        "name": "按键 1"
+      },
+      "relay_2": {
+        "name": "按键 2"
+      },
+      "relay_3": {
+        "name": "按键 3"
+      },
       "efficient": {
         "name": "低耗保温"
       },
@@ -5329,14 +5344,16 @@
       }
     },
     "vacuum": {
-      "name": "扫地机器人",
-      "state_attributes": {
-        "fan_speed": {
-          "state": {
-            "soft": "轻柔",
-            "normal": "标准",
-            "high": "强力",
-            "super": "超强"
+      "vacuum": {
+        "name": "扫地机器人",
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "soft": "轻柔",
+              "normal": "标准",
+              "high": "强力",
+              "super": "超强"
+            }
           }
         }
       }
