@@ -1,6 +1,7 @@
 from typing import Any
 import threading
 import socket
+import time
 import traceback
 import re
 from enum import IntEnum
@@ -44,6 +45,15 @@ LAMP_CONTROL_STATUS_EXCLUDE = frozenset({
     "temperature",
     "temperature_beep",
 })
+
+# Back-off (seconds) for status queries the cloud rejects. The first retry comes
+# with the next poll, so a single bad answer costs nothing; then the delay
+# doubles from QUERY_RETRY_BASE_DELAY up to a maximum.
+QUERY_RETRY_BASE_DELAY = 60
+# Query that has worked before: keep the maximum short so data comes back soon.
+QUERY_RETRY_MAX_DELAY = 300
+# Query that has never worked: most likely not supported by this model.
+QUERY_RETRY_MAX_DELAY_UNSUPPORTED = 3600
 
 
 class MiedaDevice(threading.Thread):
@@ -96,8 +106,10 @@ class MiedaDevice(threading.Thread):
         self._heartbeat_interval = 10
         self._device_connected(connected)
         self._queries = [{}]
-        # 云端返回 lua analysis exception (1014) 的查询，后续刷新不再重试
-        self._skipped_queries: set = set()
+        # Failing queries: signature -> (failures in a row, monotonic time of the next try)
+        self._failed_queries: dict[tuple, tuple[int, float]] = {}
+        # Signatures of the queries that have worked at least once
+        self._answered_queries: set[tuple] = set()
         self._cloud_queries = {}
         self._centralized = []
         self._calculate_get = []
@@ -225,7 +237,8 @@ class MiedaDevice(threading.Thread):
 
     def set_queries(self, queries: list):
         self._queries = queries
-        self._skipped_queries.clear()
+        self._failed_queries.clear()
+        self._answered_queries.clear()
 
     def set_cloud_queries(self, cloud_queries: dict):
         self._cloud_queries = cloud_queries or {}
@@ -578,13 +591,48 @@ class MiedaDevice(threading.Thread):
         bytes_cmd = bytes.fromhex(cmd)
         return await self._send_message(bytes_cmd)
 
+    def _query_is_waiting(self, query_sig: tuple) -> bool:
+        """Return True while a failed query waits for its next try."""
+        _, retry_at = self._failed_queries.get(query_sig, (0, 0.0))
+        return time.monotonic() < retry_at
+
+    def _mark_query_failed(self, query_sig: tuple, reason: str) -> None:
+        """Delay the next try of a failed query, longer after each failure in a row."""
+        failures = self._failed_queries.get(query_sig, (0, 0.0))[0] + 1
+        delay = 0
+        if failures > 1:
+            max_delay = (
+                QUERY_RETRY_MAX_DELAY
+                if query_sig in self._answered_queries
+                else QUERY_RETRY_MAX_DELAY_UNSUPPORTED
+            )
+            delay = min(QUERY_RETRY_BASE_DELAY * 2 ** (failures - 2), max_delay)
+        self._failed_queries[query_sig] = (failures, time.monotonic() + delay)
+        next_try = f"in {delay}s" if delay else "at the next poll"
+        # Warn once per series of failures: an unsupported query never stops failing
+        log = MideaLogger.warning if failures == 1 else MideaLogger.debug
+        log(
+            f"{reason} (failures in a row: {failures}, next try {next_try})",
+            self._device_id,
+        )
+
+    def _mark_query_answered(self, query, query_sig: tuple) -> None:
+        """Clear the back-off of a query that works (again)."""
+        self._answered_queries.add(query_sig)
+        failures, _ = self._failed_queries.pop(query_sig, (0, 0.0))
+        if failures:
+            MideaLogger.info(
+                f"Status query {query} works again after {failures} failure(s)",
+                self._device_id,
+            )
+
     async def refresh_status(self) -> bool:
         """刷新设备状态。返回是否有任一查询取得了数据（用于可用性判断）。"""
         any_success = False
         attempted = False
         for query in self._queries:
             query_sig = self._query_signature(query)
-            if query_sig in self._skipped_queries:
+            if self._query_is_waiting(query_sig):
                 continue
 
             # 针对T0xD9复式洗衣机，根据 db_position 动态调整 db_location
@@ -600,6 +648,7 @@ class MiedaDevice(threading.Thread):
             cloud = self._cloud
             if cloud and hasattr(cloud, "get_device_status"):
                 attempted = True
+                answered = False
                 try:
                     if isinstance(cloud, MSmartHomeCloud):
                         if status := await cloud.get_device_status(
@@ -611,18 +660,18 @@ class MiedaDevice(threading.Thread):
                             query=actual_query
                         ):
                             self._parse_cloud_message(status)
-                            any_success = True
+                            answered = True
                         elif cloud.lua_status_analysis_error:
-                            self._skipped_queries.add(query_sig)
-                            MideaLogger.warning(
+                            self._mark_query_failed(
+                                query_sig,
                                 f"Cloud lua analysis exception for query {query}, "
-                                f"skip further retries. msg={cloud.lua_status_analysis_msg}"
+                                f"msg={cloud.lua_status_analysis_msg}",
                             )
                         else:
                             if self._lua_runtime is not None:
                                 if query_cmd := await self._lua_runtime.async_build_query(actual_query):
                                     if await self._build_send(query_cmd):
-                                        any_success = True
+                                        answered = True
 
                     elif isinstance(cloud, MeijuCloud):
                         if status := await cloud.get_device_status(
@@ -630,27 +679,34 @@ class MiedaDevice(threading.Thread):
                             query=actual_query
                         ):
                             self._parse_cloud_message(status)
-                            any_success = True
+                            answered = True
                         elif cloud.lua_status_analysis_error:
-                            self._skipped_queries.add(query_sig)
-                            MideaLogger.warning(
+                            self._mark_query_failed(
+                                query_sig,
                                 f"Cloud lua analysis exception for query {query}, "
-                                f"skip further retries. msg={cloud.lua_status_analysis_msg}"
+                                f"msg={cloud.lua_status_analysis_msg}",
                             )
                         else:
                             if self._lua_runtime is not None:
                                 if query_cmd := await self._lua_runtime.async_build_query(actual_query):
                                     if await self._build_send(query_cmd):
-                                        any_success = True
+                                        answered = True
                 except Exception as e:
-                    self._skipped_queries.add(query_sig)
-                    MideaLogger.warning(
-                        f"Status query failed for {query}, skip further retries: {e}",
-                        self._device_id,
+                    self._mark_query_failed(
+                        query_sig, f"Status query failed for {query}: {e}"
                     )
 
-        # 没有执行任何云端查询时（如查询全部被跳过）不算失败
-        return any_success or not attempted
+                if answered:
+                    any_success = True
+                    self._mark_query_answered(query, query_sig)
+
+        if attempted:
+            return any_success
+        # Nothing was sent. That is fine without a cloud or queries, and for a
+        # device whose queries never worked: it has no old values to show and may
+        # still accept commands. But when a device that used to answer has all its
+        # queries waiting, its values are getting old: do not report it as healthy.
+        return not (self._failed_queries and self._answered_queries)
 
 
     def _parse_cloud_message(self, status, update=True):
