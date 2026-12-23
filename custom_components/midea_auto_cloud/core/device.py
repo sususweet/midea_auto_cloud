@@ -368,7 +368,18 @@ class MiedaDevice(threading.Thread):
         attrs = self._attributes if isinstance(self._attributes, dict) else {}
         for key, value in attributes.items():
             existing = self._get_existing_attr_value(attrs, key)
-            if isinstance(existing, str) and not isinstance(value, (str, dict, list)):
+            # These washer codecs accept both symbolic names and integer program IDs.
+            numeric_program = type(value) is int and (
+                self._device_type, str(self._subtype), key
+            ) in (
+                (0xDB, "12866", "program"),
+                (0xD9, "13113", "db_program"),
+            )
+            if (
+                not numeric_program
+                and isinstance(existing, str)
+                and not isinstance(value, (str, dict, list))
+            ):
                 value = str(value)
 
             if "." not in key:
