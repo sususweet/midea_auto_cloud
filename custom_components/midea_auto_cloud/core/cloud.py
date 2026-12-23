@@ -722,6 +722,23 @@ class MeijuCloud(MideaCloud):
                 traceback.print_exc()
         return None
 
+    async def query_filter_score(self, appliance_id: int, sn: str) -> int | None:
+        """Return the Meiju cleanliness score once monitoring has been initialized."""
+        data = {"deviceId": int(appliance_id), "deviceSn": sn}
+        status = await self._jykt_api_request("/jykt/rac-air/filter/isExist", data)
+        if status is None or status.get("isExist") not in (0, 1):
+            raise ValueError("Missing filter monitoring status")
+        # Uninitialized units can still return a numeric score that Meiju hides.
+        if status["isExist"] == 0:
+            return None
+
+        result = await self._jykt_api_request(
+            "/jykt/rac-air/filter/queryPurifyValue", {**data, "newPurifyScope": 1}
+        )
+        if result is None or result.get("score") is None:
+            raise ValueError("Missing filter cleanliness score")
+        return max(0, min(100, int(result["score"])))
+
     async def query_electricity(
         self,
         appliance_id: int,

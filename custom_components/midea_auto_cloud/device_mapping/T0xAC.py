@@ -1986,6 +1986,7 @@ DEVICE_MAPPING = {
                 },
             ],
         },
+        "cloud_queries": {"filter_score": {"interval": 3600}},
         "centralized": [],
         "entities": {
             Platform.CLIMATE: {
@@ -2048,6 +2049,10 @@ DEVICE_MAPPING = {
                     "device_class": SensorDeviceClass.HUMIDITY,
                     "unit_of_measurement": "%",
                     "state_class": SensorStateClass.MEASUREMENT
+                },
+                "filter_score": {
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "icon": "mdi:air-filter",
                 },
                 "wind_speed_real": {
                     "device_class": SensorDeviceClass.WIND_SPEED,
