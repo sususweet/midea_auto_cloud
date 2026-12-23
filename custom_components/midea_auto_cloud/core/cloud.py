@@ -10,6 +10,7 @@ import aiofiles
 import requests
 from aiohttp import ClientSession
 from secrets import token_hex
+from uuid import uuid4
 from .logger import MideaLogger
 from .security import CloudSecurity, MeijuCloudSecurity, MSmartCloudSecurity
 from .util import bytes_to_dec_string, dec_string_to_bytes
@@ -200,11 +201,14 @@ class MideaCloud:
         print_log: bool = False,
     ) -> dict | None:
         header = header or {}
-        if not data.get("reqId"):
+        # Thing properties carry requestId in the URL and accept only property
+        # values in the PUT body. GET signs an empty body.
+        thing_properties = endpoint.startswith("/v1/thing/properties/")
+        if not thing_properties and not data.get("reqId"):
             data.update({
                 "reqId": token_hex(16)
             })
-        if not data.get("stamp"):
+        if not thing_properties and not data.get("stamp"):
             data.update({
                 "stamp":  datetime.datetime.now().strftime("%Y%m%d%H%M%S")
             })
@@ -218,7 +222,7 @@ class MideaCloud:
             await self._ensure_logged_in()
         random = str(int(time.time()))
         url = self._api_url + endpoint
-        dump_data = json.dumps(data)
+        dump_data = "" if thing_properties and method == "GET" else json.dumps(data)
         sign = self._security.sign(dump_data, random)
         header.update({
             "content-type": "application/json; charset=utf-8",
@@ -241,7 +245,7 @@ class MideaCloud:
                 method, 
                 url, 
                 headers=header, 
-                data=dump_data, 
+                data=dump_data or None,
                 timeout=30,
                 proxy=self._proxy
             )
@@ -259,6 +263,9 @@ class MideaCloud:
             # （login() 过程中也会返回 code==0，若计入会把计数过早重置）。
             if _retried_after_login or not self._is_login_endpoint(endpoint):
                 self._token_invalid_retry_count = 0
+            if thing_properties and method == "PUT":
+                # An accepted write can have null data. The next refresh reads the state.
+                return {"message": "ok"}
             if "data" in response:
                 return response["data"]
             else:
@@ -464,6 +471,21 @@ class MideaCloud:
 class MeijuCloud(MideaCloud):
     APP_ID = "900"
     APP_VERSION = "8.20.0.2"
+
+    async def get_thing_properties(self, device_id: int) -> dict | None:
+        return await self._thing_properties_request(device_id, "GET", {})
+
+    async def set_thing_properties(self, device_id: int, properties: dict) -> bool:
+        result = await self._thing_properties_request(device_id, "PUT", properties)
+        return result is not None
+
+    async def _thing_properties_request(
+        self, device_id: int, method: str, data: dict
+    ) -> dict | None:
+        endpoint = f"/v1/thing/properties/{device_id}?requestId={uuid4().hex}&sync=true"
+        return await self._api_request(
+            endpoint, data, header={"call-module": "appPlugin"}, method=method
+        )
 
     def __init__(
             self,
