@@ -16,6 +16,14 @@ Get devices from MSmartHome/Midea Meiju homes through the network and control th
 - All devices can generate a binary sensor named "Status" by default, which lists all accessible device attributes in its properties (some values are not settable)
 - The first few items of the Status entity list the device classification information for reference
 
+## Robot vacuum cleaning map
+
+Supported `T0xB8` robot vacuums get a read-only cleaning map `image` entity, a
+structured map service and an optional interactive Lovelace card with room
+selection, layer toggles, zoom and the vacuum's last recorded route position.
+See [Cleaning map for Midea robot vacuums](docs/cleaning-map.md) for refresh
+behaviour, service data and card installation.
+
 ## Currently Supported Device Types
 
 - T0x13 Electric Light

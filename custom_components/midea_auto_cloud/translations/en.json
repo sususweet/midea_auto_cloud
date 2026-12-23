@@ -173,6 +173,20 @@
           "description": "The body of command without the MSmart protocol head and the checksum at the end"
         }
       }
+    },
+    "get_cleaning_map": {
+      "name": "Get cleaning map",
+      "description": "Return a robot vacuum cleaning map and its route data.",
+      "fields": {
+        "entity_id": {
+          "name": "Cleaning map",
+          "description": "Cleaning map image entity. Omit to return every loaded map."
+        },
+        "refresh": {
+          "name": "Refresh",
+          "description": "Request fresh map data from the cloud instead of using cached data."
+        }
+      }
     }
   },
   "entity": {
@@ -5341,6 +5355,11 @@
     "text": {
       "external_humidity_sensor": {
         "name": "External Humidity Sensor"
+      }
+    },
+    "image": {
+      "cleaning_map": {
+        "name": "Cleaning map"
       }
     },
     "vacuum": {

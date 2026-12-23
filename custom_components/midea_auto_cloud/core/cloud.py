@@ -53,7 +53,8 @@ class MideaCloud:
             account: str,
             password: str,
             api_url: str,
-            proxy: str | None = None
+            proxy: str | None = None,
+            cloud_name: str | None = None,
     ):
         self._device_id = CloudSecurity.get_deviceid(account)
         self._session = session
@@ -63,6 +64,12 @@ class MideaCloud:
         self._password = password
         self._api_url = api_url
         self._proxy = proxy
+        self._cloud_name = cloud_name
+
+    @property
+    def cloud_name(self) -> str | None:
+        """Configured cloud type name (e.g. MSmartHome / 美的美居)."""
+        return self._cloud_name
         self._access_token = None
         self._login_id = None
         # 发生 token 失效时，避免每次请求都触发重复登录
@@ -506,7 +513,8 @@ class MeijuCloud(MideaCloud):
             account=account,
             password=password,
             api_url=clouds[cloud_name]["api_url"],
-            proxy=proxy
+            proxy=proxy,
+            cloud_name=cloud_name,
         )
         self._homegroup_id = None
 
@@ -1205,7 +1213,8 @@ class MSmartHomeCloud(MideaCloud):
             account=account,
             password=password,
             api_url=clouds[cloud_name]["api_url"],
-            proxy=proxy
+            proxy=proxy,
+            cloud_name=cloud_name,
         )
         self._auth_base = base64.b64encode(
             f"{self._app_key}:{clouds['MSmartHome']['iot_key']}".encode("ascii")
