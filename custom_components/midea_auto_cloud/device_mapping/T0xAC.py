@@ -221,6 +221,7 @@ DEVICE_MAPPING = {
     # Derived from the device's cloud status (120 fields, 68 in Lua analysis_value)
     # and verified on hardware 2026-12-24. Replaces the generic default profile so
     # non-existent new_wind_machine / follow_body_sense entities are not created.
+    # The eco preset is omitted: the device ignores it in auto/heat mode.
     ("subtype", 32773): {
                             "rationale": [
                                 "off",
@@ -238,10 +239,8 @@ DEVICE_MAPPING = {
                                 "small_temperature",
                                 "mode",
                                 "wind_speed",
-                                "eco",
                                 "comfort_power_save",
                                 "strong_wind",
-                                "cool_power_saving",
                                 "ptc",
                                 "ptc_default_rule",
                                 "dry",
@@ -299,14 +298,8 @@ DEVICE_MAPPING = {
                                         },
                                         "preset_modes": {
                                             "none": {
-                                                "eco": "off",
                                                 "comfort_power_save": "off",
-                                                "cool_power_saving": 0,
                                                 "strong_wind": "off"
-                                            },
-                                            "eco": {
-                                                "eco": "on",
-                                                "cool_power_saving": 1
                                             },
                                             "comfort": {
                                                 "comfort_power_save": "on"
