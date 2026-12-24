@@ -216,6 +216,360 @@ DEVICE_MAPPING = {
             }
         }
     },
+    # Midea KFR-71L/XA1P floor-standing AC (subtype 32773, sn8 222G0331,
+    # smart_product_id 10015297, Lua T_0000_AC_222G0331_2026061001.lua).
+    # Derived from the device's cloud status (120 fields, 68 in Lua analysis_value)
+    # and verified on hardware 2026-12-24. Replaces the generic default profile so
+    # non-existent new_wind_machine / follow_body_sense entities are not created.
+    ("subtype", 32773): {
+                            "rationale": [
+                                "off",
+                                "on"
+                            ],
+                            "queries": [
+                                {},
+                                {
+                                    "query_type": "run_status"
+                                }
+                            ],
+                            "centralized": [
+                                "power",
+                                "temperature",
+                                "small_temperature",
+                                "mode",
+                                "wind_speed",
+                                "eco",
+                                "comfort_power_save",
+                                "strong_wind",
+                                "cool_power_saving",
+                                "ptc",
+                                "ptc_default_rule",
+                                "dry",
+                                "prevent_straight_wind",
+                                "prevent_cold",
+                                "prevent_super_cool",
+                                "self_clean",
+                                "fresh_air",
+                                "purifier",
+                                "voice_control",
+                                "screen_display",
+                                "wind_swing_lr",
+                                "wind_swing_ud",
+                                "wind_swing_lr_under",
+                                "wind_swing_lr_left",
+                                "wind_swing_lr_right",
+                                "wind_swing_ud_left",
+                                "wind_swing_ud_right",
+                                "wind_swing_lr_angle",
+                                "wind_swing_ud_angle",
+                                "light_sensitive",
+                                "power_on_timer",
+                                "power_off_timer",
+                                "child_lock",
+                                "inner_purifier"
+                            ],
+                            "entities": {
+                                Platform.CLIMATE: {
+                                    "thermostat": {
+                                        "power": "power",
+                                        "hvac_modes": {
+                                            "off": {
+                                                "power": "off"
+                                            },
+                                            "heat": {
+                                                "power": "on",
+                                                "mode": "heat"
+                                            },
+                                            "cool": {
+                                                "power": "on",
+                                                "mode": "cool"
+                                            },
+                                            "auto": {
+                                                "power": "on",
+                                                "mode": "auto"
+                                            },
+                                            "dry": {
+                                                "power": "on",
+                                                "mode": "dry"
+                                            },
+                                            "fan_only": {
+                                                "power": "on",
+                                                "mode": "fan"
+                                            }
+                                        },
+                                        "preset_modes": {
+                                            "none": {
+                                                "eco": "off",
+                                                "comfort_power_save": "off",
+                                                "cool_power_saving": 0,
+                                                "strong_wind": "off"
+                                            },
+                                            "eco": {
+                                                "eco": "on",
+                                                "cool_power_saving": 1
+                                            },
+                                            "comfort": {
+                                                "comfort_power_save": "on"
+                                            },
+                                            "boost": {
+                                                "strong_wind": "on"
+                                            }
+                                        },
+                                        "swing_modes": {
+                                            "off": {
+                                                "wind_swing_lr": "off",
+                                                "wind_swing_ud": "off",
+                                                "wind_swing_lr_under": "off",
+                                                "wind_swing_lr_left": "off",
+                                                "wind_swing_lr_right": "off",
+                                                "wind_swing_ud_left": "off",
+                                                "wind_swing_ud_right": "off"
+                                            },
+                                            "both": {
+                                                "wind_swing_lr": "on",
+                                                "wind_swing_ud": "on",
+                                                "wind_swing_lr_under": "on",
+                                                "wind_swing_lr_left": "on",
+                                                "wind_swing_lr_right": "on",
+                                                "wind_swing_ud_left": "on",
+                                                "wind_swing_ud_right": "on"
+                                            },
+                                            "horizontal": {
+                                                "wind_swing_lr": "on",
+                                                "wind_swing_ud": "off",
+                                                "wind_swing_lr_under": "on",
+                                                "wind_swing_lr_left": "on",
+                                                "wind_swing_lr_right": "on",
+                                                "wind_swing_ud_left": "off",
+                                                "wind_swing_ud_right": "off"
+                                            },
+                                            "vertical": {
+                                                "wind_swing_lr": "off",
+                                                "wind_swing_ud": "on",
+                                                "wind_swing_lr_under": "off",
+                                                "wind_swing_lr_left": "off",
+                                                "wind_swing_lr_right": "off",
+                                                "wind_swing_ud_left": "on",
+                                                "wind_swing_ud_right": "on"
+                                            }
+                                        },
+                                        "fan_modes": {
+                                            "silent": {
+                                                "wind_speed": 20
+                                            },
+                                            "low": {
+                                                "wind_speed": 40
+                                            },
+                                            "medium": {
+                                                "wind_speed": 60
+                                            },
+                                            "high": {
+                                                "wind_speed": 80
+                                            },
+                                            "full": {
+                                                "wind_speed": 100
+                                            },
+                                            "auto": {
+                                                "wind_speed": 102
+                                            }
+                                        },
+                                        "target_temperature": [
+                                            "temperature",
+                                            "small_temperature"
+                                        ],
+                                        "current_temperature": "indoor_temperature",
+                                        "pre_mode": "mode",
+                                        "aux_heat": "ptc",
+                                        "min_temp": 17,
+                                        "max_temp": 30,
+                                        "temperature_unit": "°C",
+                                        "precision": PRECISION_HALVES
+                                    }
+                                },
+                                Platform.SWITCH: {
+                                    "aux_heat": {
+                                        "device_class": SwitchDeviceClass.SWITCH,
+                                        "attribute": "ptc"
+                                    },
+                                    "dry": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "prevent_straight_wind": {
+                                        "device_class": SwitchDeviceClass.SWITCH,
+                                        "rationale": [
+                                            0,
+                                            1
+                                        ]
+                                    },
+                                    "prevent_super_cool": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "self_clean": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "purifier": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "voice_control": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "screen_display": {
+                                        "device_class": SwitchDeviceClass.SWITCH,
+                                        "translation_key": "display_on_off",
+                                        "state_attribute": "screen_display_now"
+                                    },
+                                    "fresh_air_remove_odor": {
+                                        "device_class": SwitchDeviceClass.SWITCH,
+                                        "rationale": [
+                                            0,
+                                            1
+                                        ]
+                                    },
+                                    "power_on_timer": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "power_off_timer": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "child_lock": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    },
+                                    "inner_purifier": {
+                                        "device_class": SwitchDeviceClass.SWITCH
+                                    }
+                                },
+                                Platform.SELECT: {
+                                    "ptc_default_rule": {
+                                        "options": {
+                                            "auto_mode_one": {
+                                                "ptc_default_rule": 0
+                                            },
+                                            "auto_mode_two": {
+                                                "ptc_default_rule": 1
+                                            }
+                                        }
+                                    },
+                                    "light_sensitive": {
+                                        "options": {
+                                            "off": {
+                                                "light_sensitive": 0
+                                            },
+                                            "low": {
+                                                "light_sensitive": 1
+                                            },
+                                            "medium": {
+                                                "light_sensitive": 2
+                                            },
+                                            "high": {
+                                                "light_sensitive": 3
+                                            }
+                                        }
+                                    },
+                                    "wind_swing_ud_angle": {
+                                        "options": {
+                                            "off": {
+                                                "wind_swing_ud_angle": 0,
+                                                "left_ud_wind_angle": 0,
+                                                "wind_swing_ud": "off",
+                                                "wind_swing_ud_left": "off",
+                                                "wind_swing_ud_right": "off"
+                                            },
+                                            "on": {
+                                                "wind_swing_ud_angle": 0,
+                                                "wind_swing_ud": "on",
+                                                "wind_swing_ud_left": "on",
+                                                "wind_swing_ud_right": "on"
+                                            },
+                                            "top": {
+                                                "wind_swing_ud_angle": 1,
+                                                "left_ud_wind_angle": 1,
+                                                "wind_swing_ud": "off"
+                                            },
+                                            "upper": {
+                                                "wind_swing_ud_angle": 25,
+                                                "left_ud_wind_angle": 25,
+                                                "wind_swing_ud": "off"
+                                            },
+                                            "middle": {
+                                                "wind_swing_ud_angle": 50,
+                                                "left_ud_wind_angle": 50,
+                                                "wind_swing_ud": "off"
+                                            },
+                                            "lower": {
+                                                "wind_swing_ud_angle": 75,
+                                                "left_ud_wind_angle": 75,
+                                                "wind_swing_ud": "off"
+                                            },
+                                            "bottom": {
+                                                "wind_swing_ud_angle": 100,
+                                                "left_ud_wind_angle": 100,
+                                                "wind_swing_ud": "off"
+                                            }
+                                        }
+                                    },
+                                    "wind_swing_lr_angle": {
+                                        "options": {
+                                            "off": {
+                                                "wind_swing_lr_angle": 0,
+                                                "left_lr_wind_angle": 0,
+                                                "wind_swing_lr": "off",
+                                                "wind_swing_lr_left": "off",
+                                                "wind_swing_lr_right": "off",
+                                                "wind_swing_lr_under": "off"
+                                            },
+                                            "on": {
+                                                "wind_swing_lr_angle": 0,
+                                                "wind_swing_lr": "on",
+                                                "wind_swing_lr_left": "on",
+                                                "wind_swing_lr_right": "on",
+                                                "wind_swing_lr_under": "on"
+                                            },
+                                            "leftmost": {
+                                                "wind_swing_lr_angle": 1,
+                                                "left_lr_wind_angle": 1,
+                                                "wind_swing_lr": "off"
+                                            },
+                                            "left": {
+                                                "wind_swing_lr_angle": 25,
+                                                "left_lr_wind_angle": 25,
+                                                "wind_swing_lr": "off"
+                                            },
+                                            "middle": {
+                                                "wind_swing_lr_angle": 50,
+                                                "left_lr_wind_angle": 50,
+                                                "wind_swing_lr": "off"
+                                            },
+                                            "right": {
+                                                "wind_swing_lr_angle": 75,
+                                                "left_lr_wind_angle": 75,
+                                                "wind_swing_lr": "off"
+                                            },
+                                            "rightmost": {
+                                                "wind_swing_lr_angle": 100,
+                                                "left_lr_wind_angle": 100,
+                                                "wind_swing_lr": "off"
+                                            }
+                                        }
+                                    }
+                                },
+                                Platform.SENSOR: {
+                                    "mode": {
+                                        "device_class": SensorDeviceClass.ENUM
+                                    },
+                                    "indoor_temperature": {
+                                        "device_class": SensorDeviceClass.TEMPERATURE,
+                                        "unit_of_measurement": UnitOfTemperature.CELSIUS,
+                                        "state_class": SensorStateClass.MEASUREMENT
+                                    },
+                                    "indoor_humidity": {
+                                        "device_class": SensorDeviceClass.HUMIDITY,
+                                        "unit_of_measurement": PERCENTAGE,
+                                        "state_class": SensorStateClass.MEASUREMENT
+                                    }
+                                }
+                            }
+                        },
+
     # Midea portable split family (subtype/modelNumber 524, smartProductId 10006481 -
     # the latter names the protocol lua T_0000_AC_10006481_*.lua). The sn8 on these units
     # is the shared placeholder "00000Q1F" (the same code appears on unrelated device
