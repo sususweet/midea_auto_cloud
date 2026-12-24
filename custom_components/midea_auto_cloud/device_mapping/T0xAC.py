@@ -222,6 +222,8 @@ DEVICE_MAPPING = {
     # and verified on hardware 2026-12-24. Replaces the generic default profile so
     # non-existent new_wind_machine / follow_body_sense entities are not created.
     # The eco preset is omitted: the device ignores it in auto/heat mode.
+    # cool_power_saving, prevent_super_cool and prevent_straight_wind are only
+    # exposed in cool mode, matching the official app's mode restrictions.
     ("subtype", 32773): {
                             "rationale": [
                                 "off",
@@ -384,6 +386,15 @@ DEVICE_MAPPING = {
                                         "device_class": SwitchDeviceClass.SWITCH,
                                         "attribute": "ptc"
                                     },
+                                    "cool_power_saving": {
+                                        "device_class": SwitchDeviceClass.SWITCH,
+                                        "condition": {
+                                            "eq": [
+                                                "mode",
+                                                "cool"
+                                            ]
+                                        }
+                                    },
                                     "dry": {
                                         "device_class": SwitchDeviceClass.SWITCH
                                     },
@@ -392,10 +403,22 @@ DEVICE_MAPPING = {
                                         "rationale": [
                                             0,
                                             1
-                                        ]
+                                        ],
+                                        "condition": {
+                                            "eq": [
+                                                "mode",
+                                                "cool"
+                                            ]
+                                        }
                                     },
                                     "prevent_super_cool": {
-                                        "device_class": SwitchDeviceClass.SWITCH
+                                        "device_class": SwitchDeviceClass.SWITCH,
+                                        "condition": {
+                                            "eq": [
+                                                "mode",
+                                                "cool"
+                                            ]
+                                        }
                                     },
                                     "self_clean": {
                                         "device_class": SwitchDeviceClass.SWITCH
