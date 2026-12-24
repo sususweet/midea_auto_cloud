@@ -498,6 +498,24 @@
       },
       "filter_cleanup": {
         "name": "Filter Needs Cleaning"
+      },
+      "water_model_prevent_cold_protect": {
+        "name": "Water Cold Protection"
+      },
+      "water_templow_protection": {
+        "name": "Low Water Temp Protection"
+      },
+      "standby_anti_freezing_protection": {
+        "name": "Standby Anti-Freezing Protection"
+      },
+      "dc_pump_stall_protection": {
+        "name": "DC Pump Stall Protection"
+      },
+      "water_switch_fault": {
+        "name": "Water Flow Switch Fault"
+      },
+      "water_model_mode_clash": {
+        "name": "Water Module Mode Conflict"
       }
     },
     "climate": {
@@ -3690,6 +3708,12 @@
           "mop": "Mop Only",
           "sweep_then_mop": "Sweep Then Mop"
         }
+      },
+      "out_mode": {
+        "name": "Outdoor Unit Mode"
+      },
+      "t2b_temp": {
+        "name": "Refrigerant Pipe Temperature (T2B)"
       }
     },
     "light": {
@@ -5336,6 +5360,9 @@
       },
       "turbo": {
         "name": "Turbo"
+      },
+      "stop_warm": {
+        "name": "Room Floor Heating"
       }
     },
     "text": {
