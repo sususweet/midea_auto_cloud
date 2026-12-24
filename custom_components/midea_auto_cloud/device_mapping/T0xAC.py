@@ -251,8 +251,6 @@ DEVICE_MAPPING = {
                                 "prevent_super_cool",
                                 "self_clean",
                                 "fresh_air",
-                                "purifier",
-                                "voice_control",
                                 "screen_display",
                                 "wind_swing_lr",
                                 "wind_swing_ud",
@@ -263,11 +261,9 @@ DEVICE_MAPPING = {
                                 "wind_swing_ud_right",
                                 "wind_swing_lr_angle",
                                 "wind_swing_ud_angle",
-                                "light_sensitive",
                                 "power_on_timer",
                                 "power_off_timer",
-                                "child_lock",
-                                "inner_purifier"
+                                "child_lock"
                             ],
                             "entities": {
                                 Platform.CLIMATE: {
@@ -423,12 +419,6 @@ DEVICE_MAPPING = {
                                     "self_clean": {
                                         "device_class": SwitchDeviceClass.SWITCH
                                     },
-                                    "purifier": {
-                                        "device_class": SwitchDeviceClass.SWITCH
-                                    },
-                                    "voice_control": {
-                                        "device_class": SwitchDeviceClass.SWITCH
-                                    },
                                     "screen_display": {
                                         "device_class": SwitchDeviceClass.SWITCH,
                                         "translation_key": "display_on_off",
@@ -449,9 +439,6 @@ DEVICE_MAPPING = {
                                     },
                                     "child_lock": {
                                         "device_class": SwitchDeviceClass.SWITCH
-                                    },
-                                    "inner_purifier": {
-                                        "device_class": SwitchDeviceClass.SWITCH
                                     }
                                 },
                                 Platform.SELECT: {
@@ -462,22 +449,6 @@ DEVICE_MAPPING = {
                                             },
                                             "auto_mode_two": {
                                                 "ptc_default_rule": 1
-                                            }
-                                        }
-                                    },
-                                    "light_sensitive": {
-                                        "options": {
-                                            "off": {
-                                                "light_sensitive": 0
-                                            },
-                                            "low": {
-                                                "light_sensitive": 1
-                                            },
-                                            "medium": {
-                                                "light_sensitive": 2
-                                            },
-                                            "high": {
-                                                "light_sensitive": 3
                                             }
                                         }
                                     },
