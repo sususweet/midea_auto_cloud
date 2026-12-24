@@ -356,6 +356,19 @@ class MideaDataUpdateCoordinator(DataUpdateCoordinator[MideaDeviceData]):
         if cloud_queries.get("water_power") and self._should_poll_cloud("water_power", now):
             await self._poll_cloud_water_power(cloud, now, cloud_queries["water_power"])
 
+        if (
+            cloud_queries.get("filter_score")
+            and hasattr(cloud, "query_filter_score")
+            and self._should_poll_cloud("filter_score", now)
+        ):
+            self._last_cloud_poll["filter_score"] = now
+            try:
+                score = await cloud.query_filter_score(self._device_id, self.device.sn)
+            except ValueError:
+                self.device.attributes["filter_score"] = None
+                raise
+            self.device.attributes["filter_score"] = score
+
     async def _poll_cloud_electricity(self, cloud, now: datetime) -> None:
         """轮询空调云端电量（月 + 年）。"""
         if not hasattr(cloud, "query_electricity"):

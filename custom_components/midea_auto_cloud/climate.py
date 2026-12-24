@@ -77,6 +77,7 @@ class MideaClimateEntity(MideaEntity, ClimateEntity):
         self._key_preset_modes = self._config.get("preset_modes")
         self._key_aux_heat = self._config.get("aux_heat")
         self._key_swing_modes = self._config.get("swing_modes")
+        self._key_swing_state_modes = self._config.get("swing_state_modes") or self._key_swing_modes
         self._key_fan_modes = self._config.get("fan_modes")
         # Hvac modes in which the device locks fan speed (it manages airflow
         # itself); the fan-mode control is hidden while in one of these modes.
@@ -465,7 +466,7 @@ class MideaClimateEntity(MideaEntity, ClimateEntity):
             return "off"
         if self.is_bath_heater and isinstance(self._key_swing_modes, dict):
             return self._get_bath_heater_swing_mode()
-        return self._dict_get_selected(self._key_swing_modes)
+        return self._dict_get_selected(self._key_swing_state_modes)
 
     @property
     def is_on(self) -> bool:
