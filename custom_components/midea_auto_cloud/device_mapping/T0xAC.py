@@ -186,6 +186,7 @@ DEVICE_MAPPING = {
                 },
                 "aux_heat": {
                     "device_class": SwitchDeviceClass.SWITCH,
+                    "attribute": "ptc",
                 },
                 "follow_body_sense": {
                     "device_class": SwitchDeviceClass.SWITCH,
